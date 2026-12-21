@@ -11,6 +11,7 @@ import { SignatureEthiopianShowcase } from '../components/SignatureEthiopianShow
 import { CoffeeCeremonySection } from '../components/CoffeeCeremonySection';
 import { BeverageShowcase } from '../components/BeverageShowcase';
 import { ServiceExplorerSection } from '../components/ServiceExplorerSection';
+import { FoodTeaser } from '../components/FoodTeaser';
 import { ExperienceCard } from '../components/ExperienceCard';
 import { SpecialOffer } from '../components/SpecialOffer';
 import { WhyChooseUs } from '../components/WhyChooseUs';
@@ -97,10 +98,16 @@ export const Home: React.FC = () => {
         {/* 2. Floating Booking Widget */}
         <BookingWidget onSearch={handleBookingSearch} />
 
-        {/* 3. Welcome / Brand Introduction */}
+        {/* 3. FOOD TEASER — immediately visible food hook */}
+        <FoodTeaser />
+
+        {/* 4. Welcome / Brand Introduction */}
         <WelcomeSection />
 
-        {/* 4. Featured Rooms — bright ivory */}
+        {/* 4. Signature Ethiopian Food Showcase — moved HIGH, right after booking widget */}
+        <SignatureEthiopianShowcase onReserve={() => setMenuModalOpen(true)} />
+
+        {/* 5. Featured Rooms — bright ivory */}
         <section id="featured-rooms" className="py-24 sm:py-32 bg-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-72 h-72 bg-[#E8DDCB]/40 rounded-bl-[80px] pointer-events-none" />
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -124,11 +131,8 @@ export const Home: React.FC = () => {
           </div>
         </section>
 
-        {/* 5. Existing DiningSection (dark cinematic, "Every Flavor Tells a Story") */}
+        {/* 6. Existing DiningSection (dark cinematic, "Every Flavor Tells a Story") */}
         <DiningSection onOpenMenuModal={() => setMenuModalOpen(true)} />
-
-        {/* 6. Signature Ethiopian Food Showcase — "Taste the Culture. Feel the Experience." */}
-        <SignatureEthiopianShowcase onReserve={() => setMenuModalOpen(true)} />
 
         {/* 7. Ethiopian Coffee Ceremony */}
         <CoffeeCeremonySection />
