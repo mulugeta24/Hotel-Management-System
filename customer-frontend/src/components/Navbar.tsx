@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Crown, Menu, X, Phone, Sparkles, User, Calendar } from 'lucide-react';
+import { Menu, X, Phone, User, Calendar, Leaf } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface NavbarProps {
   onOpenBooking?: () => void;
@@ -12,20 +13,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 60);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'Rooms & Suites', href: '/rooms' },
+    { name: 'Rooms', href: '/rooms' },
     { name: 'Dining', href: '/dining' },
     { name: 'Facilities', href: '/facilities' },
     { name: 'Experiences', href: '/experiences' },
@@ -40,56 +39,71 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
     return false;
   };
 
+  // Different styles for scrolled vs transparent states
+  const headerBg = isScrolled
+    ? 'bg-[#FAF7F0]/95 backdrop-blur-xl shadow-lg shadow-[#062D26]/8 border-b border-[#D4AF76]/20'
+    : 'bg-transparent';
+
+  const logoTextColor = isScrolled ? 'text-[#062D26]' : 'text-white';
+  const logoSubColor = isScrolled ? 'text-[#B88646]' : 'text-[#D4AF76]';
+  const linkColor = isScrolled
+    ? 'text-[#062D26]/75 hover:text-[#062D26]'
+    : 'text-white/85 hover:text-white';
+  const activeLinkColor = isScrolled ? 'text-[#176B50]' : 'text-[#D4AF76]';
+  const activeUnderlineColor = isScrolled
+    ? 'bg-gradient-to-r from-[#176B50] to-[#D4AF76]'
+    : 'bg-gradient-to-r from-[#D4AF76] to-[#F5DEB3]';
+
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? 'bg-[#071521]/95 backdrop-blur-md shadow-2xl py-3 border-b border-[#C9A227]/20'
-            : 'bg-gradient-to-b from-[#071521]/90 via-[#071521]/40 to-transparent py-5'
-        }`}
+      <motion.header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${headerBg}`}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* Hotel Logo */}
+          <div className={`flex items-center justify-between transition-all duration-500 ${isScrolled ? 'py-3' : 'py-5'}`}>
+
+            {/* Logo */}
             <Link
               to="/"
-              className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#C9A227] rounded-lg p-1"
-              aria-label="Habesha Grand Hotel Home"
+              className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF76] rounded-lg p-1"
+              aria-label="Habesha Grand Hotel"
             >
-              <div className="relative w-10 h-10 rounded-full border border-[#C9A227]/50 flex items-center justify-center bg-[#0B1F33]/80 group-hover:border-[#C9A227] group-hover:shadow-[0_0_15px_rgba(201,162,39,0.4)] transition-all duration-300">
-                <Crown className="w-5 h-5 text-[#C9A227] transition-transform duration-300 group-hover:scale-110" />
-                <div className="absolute inset-0 rounded-full border border-[#E3C766]/30 animate-pulse pointer-events-none" />
+              <div className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
+                isScrolled
+                  ? 'bg-gradient-to-br from-[#062D26] to-[#176B50] shadow-md'
+                  : 'border border-[#D4AF76]/50 bg-[#062D26]/70 backdrop-blur-sm'
+              } group-hover:shadow-[0_0_20px_rgba(212,175,118,0.4)]`}>
+                <Leaf className="w-5 h-5 text-[#D4AF76]" />
               </div>
-              <div className="flex flex-col">
-                <span className="font-serif tracking-[0.18em] text-lg sm:text-xl font-bold text-white group-hover:text-[#E3C766] transition-colors leading-none">
+              <div className="flex flex-col leading-none">
+                <span className={`font-display tracking-[0.14em] text-lg font-bold transition-colors ${logoTextColor}`}>
                   HABESHA GRAND
                 </span>
-                <span className="text-[9px] tracking-[0.35em] text-[#C9A227] uppercase font-medium mt-1">
-                  HOTEL &amp; RESORT
+                <span className={`text-[9px] tracking-[0.35em] font-bold uppercase transition-colors ${logoSubColor}`}>
+                  Hotel &amp; Resort
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden xl:flex items-center space-x-7" aria-label="Main Navigation">
+            {/* Desktop Nav */}
+            <nav className="hidden xl:flex items-center space-x-6" aria-label="Main Navigation">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
                 return (
                   <Link
                     key={link.name}
                     to={link.href}
-                    className={`relative py-1 text-sm font-medium tracking-wider transition-colors duration-200 group ${
-                      active
-                        ? 'text-[#E3C766]'
-                        : 'text-slate-200 hover:text-white'
+                    className={`relative py-1 text-sm font-medium tracking-wide transition-colors duration-200 group nav-link-underline ${
+                      active ? activeLinkColor : linkColor
                     }`}
                   >
-                    <span>{link.name}</span>
-                    {/* Gold indicator / Hover underline animation */}
+                    {link.name}
                     <span
-                      className={`absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#C9A227] to-[#E3C766] transition-all duration-300 ${
-                        active ? 'w-full shadow-[0_0_8px_rgba(201,162,39,0.8)]' : 'w-0 group-hover:w-full'
+                      className={`absolute bottom-0 left-0 h-[1.5px] transition-all duration-300 ${activeUnderlineColor} ${
+                        active ? 'w-full' : 'w-0 group-hover:w-full'
                       }`}
                     />
                   </Link>
@@ -97,30 +111,36 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               })}
             </nav>
 
-            {/* Right Side CTAs */}
-            <div className="hidden lg:flex items-center space-x-5">
+            {/* Right CTAs */}
+            <div className="hidden lg:flex items-center space-x-4">
               <Link
                 to="/login"
-                className="flex items-center gap-2 text-sm text-slate-200 hover:text-[#E3C766] font-medium tracking-wide transition-colors duration-200 py-2 px-3 rounded-lg hover:bg-white/5"
+                className={`flex items-center gap-1.5 text-sm font-medium tracking-wide transition-colors duration-200 py-2 px-3 rounded-lg ${
+                  isScrolled ? 'text-[#062D26]/70 hover:text-[#062D26] hover:bg-[#E8DDCB]/60' : 'text-white/80 hover:text-white hover:bg-white/8'
+                }`}
               >
-                <User className="w-4 h-4 text-[#C9A227]" />
+                <User className="w-4 h-4" />
                 <span>Sign In</span>
               </Link>
 
               <button
                 onClick={onOpenBooking}
-                className="gold-button flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider cursor-pointer active:scale-95"
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase cursor-pointer transition-all active:scale-95 ${
+                  isScrolled
+                    ? 'btn-primary'
+                    : 'btn-luxury'
+                }`}
               >
-                <Calendar className="w-4 h-4" />
-                <span>Book Your Stay</span>
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Book Now</span>
               </button>
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile toggle */}
             <div className="flex xl:hidden items-center gap-3">
               <button
                 onClick={onOpenBooking}
-                className="gold-button px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider sm:flex items-center gap-1.5 hidden"
+                className="btn-luxury px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider hidden sm:flex items-center gap-1.5"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Book</span>
@@ -129,101 +149,119 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2.5 rounded-xl bg-[#0B1F33]/80 border border-[#C9A227]/30 text-white hover:text-[#E3C766] hover:border-[#C9A227] focus:outline-none focus:ring-2 focus:ring-[#C9A227] transition-all"
+                className={`p-2.5 rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF76] ${
+                  isScrolled
+                    ? 'bg-[#E8DDCB] border border-[#D4AF76]/30 text-[#062D26]'
+                    : 'bg-[#062D26]/70 border border-[#D4AF76]/30 text-white backdrop-blur-sm'
+                }`}
                 aria-expanded={mobileMenuOpen}
-                aria-label="Toggle navigation menu"
+                aria-label="Toggle navigation"
               >
-                {mobileMenuOpen ? <X className="w-6 h-6 text-[#E3C766]" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
         </div>
-      </header>
+      </motion.header>
 
-      {/* Mobile Drawer / Overlay */}
-      <div
-        className={`fixed inset-0 z-40 bg-black/80 backdrop-blur-lg xl:hidden transition-opacity duration-300 ${
-          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
-        onClick={() => setMobileMenuOpen(false)}
-      >
-        <div
-          className={`fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#071521] border-l border-[#C9A227]/30 p-6 flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-out overflow-y-auto ${
-            mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
-          }`}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div>
-            {/* Mobile Header */}
-            <div className="flex items-center justify-between pb-6 border-b border-[#C9A227]/20">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full border border-[#C9A227] flex items-center justify-center bg-[#0B1F33]">
-                  <Crown className="w-4 h-4 text-[#C9A227]" />
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-md xl:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setMobileMenuOpen(false)}
+            />
+
+            {/* Drawer */}
+            <motion.div
+              className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm bg-[#FAF7F0] border-l border-[#D4AF76]/30 flex flex-col shadow-2xl xl:hidden"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'tween', duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
+            >
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between p-6 border-b border-[#D4AF76]/20">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full gradient-royal-emerald flex items-center justify-center">
+                    <Leaf className="w-4 h-4 text-[#D4AF76]" />
+                  </div>
+                  <div>
+                    <span className="font-display text-sm font-bold text-[#062D26] tracking-wide">HABESHA GRAND</span>
+                    <span className="block text-[9px] text-[#B88646] uppercase tracking-widest font-bold">Hotel &amp; Resort</span>
+                  </div>
                 </div>
-                <div className="flex flex-col">
-                  <span className="font-serif tracking-[0.15em] text-base font-bold text-white">HABESHA GRAND</span>
-                  <span className="text-[8px] tracking-[0.3em] text-[#C9A227]">HOTEL &amp; RESORT</span>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 rounded-lg text-[#062D26]/60 hover:text-[#062D26] hover:bg-[#E8DDCB] transition-colors focus:outline-none"
+                  aria-label="Close menu"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Links */}
+              <nav className="flex-1 overflow-y-auto p-6">
+                <div className="flex flex-col space-y-1">
+                  {navLinks.map((link, i) => {
+                    const active = isActive(link.href);
+                    return (
+                      <motion.div
+                        key={link.name}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.05 + 0.1 }}
+                      >
+                        <Link
+                          to={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`flex items-center justify-between py-3 px-4 rounded-xl text-base font-semibold tracking-wide transition-colors ${
+                            active
+                              ? 'bg-[#062D26] text-[#D4AF76]'
+                              : 'text-[#062D26]/80 hover:bg-[#E8DDCB] hover:text-[#062D26]'
+                          }`}
+                        >
+                          {link.name}
+                          {active && <span className="text-xs text-[#D4AF76]">✦</span>}
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </nav>
+
+              {/* Footer CTAs */}
+              <div className="p-6 border-t border-[#D4AF76]/20 space-y-3">
+                <Link
+                  to="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-[#062D26]/30 text-[#062D26] font-semibold text-sm transition-colors hover:bg-[#E8DDCB]"
+                >
+                  <User className="w-4 h-4" />
+                  <span>Sign In / Member Portal</span>
+                </Link>
+                <button
+                  onClick={() => { setMobileMenuOpen(false); if (onOpenBooking) onOpenBooking(); }}
+                  className="btn-primary w-full py-3.5 rounded-xl text-sm font-bold tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>Book Your Stay</span>
+                </button>
+                <div className="flex items-center justify-center gap-2 text-xs text-[#062D26]/50 pt-1">
+                  <Phone className="w-3.5 h-3.5 text-[#B88646]" />
+                  <span>24/7 Concierge: +251 11 667 9000</span>
                 </div>
               </div>
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 rounded-lg text-slate-400 hover:text-white focus:outline-none"
-                aria-label="Close menu"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-
-            {/* Mobile Nav Links */}
-            <nav className="mt-8 flex flex-col space-y-4">
-              {navLinks.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between py-2 px-3 rounded-lg text-base font-medium tracking-wide transition-colors ${
-                      active
-                        ? 'bg-[#0B1F33] text-[#E3C766] border-l-4 border-[#C9A227]'
-                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                    }`}
-                  >
-                    <span>{link.name}</span>
-                    {active && <Sparkles className="w-4 h-4 text-[#C9A227]" />}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-
-          {/* Mobile Footer CTAs */}
-          <div className="pt-6 border-t border-[#C9A227]/20 space-y-3">
-            <Link
-              to="/login"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-[#C9A227]/40 text-slate-200 hover:text-white hover:bg-white/5 font-medium text-sm transition-colors"
-            >
-              <User className="w-4 h-4 text-[#C9A227]" />
-              <span>Sign In / Member Portal</span>
-            </Link>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                if (onOpenBooking) onOpenBooking();
-              }}
-              className="gold-button w-full py-3.5 rounded-xl text-sm font-semibold tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>Book Your Stay</span>
-            </button>
-            <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-2">
-              <Phone className="w-3.5 h-3.5 text-[#C9A227]" />
-              <span>24/7 VIP Concierge: +251 11 667 9000</span>
-            </div>
-          </div>
-        </div>
-      </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 };

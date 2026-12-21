@@ -1,122 +1,630 @@
 @import "tailwindcss";
 
-@theme {
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-cinzel: 'Cinzel', serif;
+/* ============================================================
+   HABESHA GRAND HOTEL — LUXURY DESIGN SYSTEM v2.0
+   Award-quality, cinematic, immersive luxury
+   ============================================================ */
 
-  --color-lux-dark-navy: #071521;
-  --color-lux-deep-navy: #0B1F33;
-  --color-lux-navy-surface: #0E253E;
-  --color-lux-navy-card: #102B48;
-  --color-lux-gold: #C9A227;
-  --color-lux-gold-light: #E3C766;
-  --color-lux-gold-dark: #9F7E1B;
-  --color-lux-ivory: #F8F5EF;
+@theme {
+  /* — Typography — */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-ethiopic: 'Noto Sans Ethiopic', sans-serif;
+
+  /* — Color Tokens — */
+  --color-midnight-emerald: #062D26;
+  --color-royal-emerald: #176B50;
+  --color-champagne-gold: #D4AF76;
+  --color-champagne-light: #F5DEB3;
+  --color-champagne-dark: #B88646;
+  --color-warm-pearl: #FAF7F0;
+  --color-burnt-tangerine: #E87532;
+  --color-tangerine-light: #FFAB52;
+  --color-obsidian: #101614;
+  --color-electric-teal: #20C997;
+  --color-terracotta: #B85C38;
+  --color-soft-sand: #E8DDCB;
+  --color-pure-white: #FFFFFF;
+
+  /* — Legacy compat aliases — */
+  --color-lux-dark-navy: #062D26;
+  --color-lux-deep-navy: #0D3B2E;
+  --color-lux-navy-surface: #0F4535;
+  --color-lux-navy-card: #0A3028;
+  --color-lux-gold: #D4AF76;
+  --color-lux-gold-light: #F5DEB3;
+  --color-lux-gold-dark: #B88646;
+  --color-lux-ivory: #FAF7F0;
   --color-lux-charcoal: #1F2937;
   --color-lux-muted: #6B7280;
 }
 
+/* ============================================================
+   BASE LAYER
+   ============================================================ */
 @layer base {
-  * {
-    border-color: rgba(201, 162, 39, 0.15);
+  *, *::before, *::after {
+    box-sizing: border-box;
   }
+
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #071521;
-    color: #F8F5EF;
+    background-color: #FAF7F0;
+    color: #101614;
     font-family: var(--font-sans);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3, h4, .font-serif {
-    font-family: var(--font-serif);
+
+  h1, h2, h3, h4, h5, .font-display, .font-serif {
+    font-family: var(--font-display);
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  /* Fluid editorial typography */
+  .text-hero {
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+  }
+
+  .text-hero-sm {
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  .text-editorial {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .text-section {
+    font-size: clamp(1.6rem, 3vw, 2.75rem);
+    line-height: 1.15;
+  }
+
+  /* Focus rings — accessible */
+  *:focus-visible {
+    outline: 2px solid #D4AF76;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-/* Luxury Glassmorphism & Gold accents */
+/* ============================================================
+   GRADIENT SYSTEM
+   ============================================================ */
+.gradient-royal-emerald {
+  background: linear-gradient(135deg, #062D26, #176B50);
+}
+
+.gradient-golden-luxury {
+  background: linear-gradient(135deg, #B88646, #F5DEB3);
+}
+
+.gradient-culinary-sunset {
+  background: linear-gradient(135deg, #B85C38, #FFAB52);
+}
+
+.gradient-midnight-experience {
+  background: linear-gradient(135deg, #101614, #16483B);
+}
+
+.gradient-warm-elegance {
+  background: linear-gradient(135deg, #E8DDCB, #FAF7F0);
+}
+
+/* ============================================================
+   TEXT EFFECTS
+   ============================================================ */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #B88646 0%, #F5DEB3 50%, #D4AF76 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-emerald-gradient {
+  background: linear-gradient(135deg, #20C997 0%, #176B50 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-tangerine-gradient {
+  background: linear-gradient(135deg, #E87532 0%, #FFAB52 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Legacy alias */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #B88646 0%, #F5DEB3 50%, #D4AF76 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   GLASSMORPHISM PANELS
+   ============================================================ */
+.glass-dark {
+  background: rgba(6, 45, 38, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(212, 175, 118, 0.18);
+}
+
+.glass-pearl {
+  background: rgba(250, 247, 240, 0.88);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(212, 175, 118, 0.3);
+}
+
 .glass-panel {
-  background: rgba(11, 31, 51, 0.75);
+  background: rgba(10, 48, 40, 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(201, 162, 39, 0.2);
+  border: 1px solid rgba(212, 175, 118, 0.2);
 }
 
 .glass-panel-light {
-  background: rgba(248, 245, 239, 0.92);
+  background: rgba(250, 247, 240, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(201, 162, 39, 0.25);
+  border: 1px solid rgba(212, 175, 118, 0.25);
 }
 
-.gold-gradient-text {
-  background: linear-gradient(135deg, #F8F5EF 0%, #E3C766 50%, #C9A227 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+/* ============================================================
+   BUTTON SYSTEM
+   ============================================================ */
 
-.gold-shimmer {
-  background: linear-gradient(
-    90deg,
-    #C9A227 0%,
-    #F8F5EF 45%,
-    #E3C766 55%,
-    #C9A227 100%
-  );
-  background-size: 200% auto;
-  color: #071521;
-}
-
-.gold-button {
-  background: linear-gradient(135deg, #E3C766 0%, #C9A227 50%, #B88E1F 100%);
-  color: #071521;
+/* Primary — Emerald */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #062D26, #176B50);
+  color: #FAF7F0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 20px rgba(201, 162, 39, 0.25);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 118, 0.2);
+  box-shadow: 0 4px 20px rgba(6, 45, 38, 0.35);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
 }
-
-.gold-button:hover {
-  background: linear-gradient(135deg, #F1D97E 0%, #D8AF33 50%, #C9A227 100%);
-  box-shadow: 0 6px 28px rgba(201, 162, 39, 0.45);
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(32, 201, 151, 0.12));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:hover {
+  box-shadow: 0 8px 30px rgba(23, 107, 80, 0.5);
   transform: translateY(-2px);
 }
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* Luxury — Champagne Gold */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #B88646, #F5DEB3);
+  color: #062D26;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: 0 4px 24px rgba(184, 134, 70, 0.4);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.btn-luxury:hover {
+  background: linear-gradient(135deg, #C9973A, #F8E9C5);
+  box-shadow: 0 8px 32px rgba(212, 175, 118, 0.6);
+  transform: translateY(-2px);
+}
+.btn-luxury:active { transform: translateY(0) scale(0.98); }
+.btn-luxury:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* Culinary — Burnt Tangerine */
+.btn-culinary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #B85C38, #FFAB52);
+  color: #FAF7F0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(232, 117, 50, 0.4);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.btn-culinary:hover {
+  box-shadow: 0 8px 30px rgba(232, 117, 50, 0.6);
+  transform: translateY(-2px);
+}
+.btn-culinary:active { transform: translateY(0) scale(0.98); }
+
+/* Secondary — Ghost/Outline */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: #FAF7F0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 118, 0.6);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.btn-secondary:hover {
+  background: rgba(212, 175, 118, 0.12);
+  border-color: #D4AF76;
+  color: #F5DEB3;
+  transform: translateY(-2px);
+}
+.btn-secondary:active { transform: translateY(0) scale(0.98); }
+
+/* Light secondary (for bright sections) */
+.btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: #062D26;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  border: 1.5px solid #062D26;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.btn-secondary-dark:hover {
+  background: #062D26;
+  color: #FAF7F0;
+  transform: translateY(-2px);
+}
+.btn-secondary-dark:active { transform: translateY(0) scale(0.98); }
+
+/* Legacy aliases for backward compat */
+.gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #B88646, #F5DEB3);
+  color: #062D26;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: none;
+  box-shadow: 0 4px 24px rgba(184, 134, 70, 0.35);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+.gold-button:hover {
+  background: linear-gradient(135deg, #C9973A, #F8E9C5);
+  box-shadow: 0 8px 30px rgba(212, 175, 118, 0.55);
+  transform: translateY(-2px);
+}
+.gold-button:active { transform: translateY(0) scale(0.98); }
+.gold-button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
 .gold-button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   background: transparent;
-  border: 1px solid rgba(201, 162, 39, 0.6);
-  color: #E3C766;
-  font-weight: 500;
+  color: #FAF7F0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(212, 175, 118, 0.6);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
 }
-
 .gold-button-outline:hover {
-  background: rgba(201, 162, 39, 0.15);
-  border-color: #E3C766;
-  color: #F8F5EF;
+  background: rgba(212, 175, 118, 0.12);
+  border-color: #D4AF76;
+  color: #F5DEB3;
   transform: translateY(-2px);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #071521;
-}
-::-webkit-scrollbar-thumb {
-  background: #0B1F33;
-  border-radius: 4px;
-  border: 1px solid rgba(201, 162, 39, 0.3);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #C9A227;
+/* ============================================================
+   SECTION LABEL (uppercase category tag)
+   ============================================================ */
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #D4AF76;
 }
 
-/* Subtle animations */
+.section-label-dark {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #B88646;
+}
+
+/* ============================================================
+   AMBIENT GLOW EFFECTS
+   ============================================================ */
+.glow-gold {
+  box-shadow: 0 0 40px rgba(212, 175, 118, 0.25), 0 0 80px rgba(212, 175, 118, 0.1);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 40px rgba(23, 107, 80, 0.3), 0 0 80px rgba(23, 107, 80, 0.12);
+}
+
+.glow-teal {
+  box-shadow: 0 0 25px rgba(32, 201, 151, 0.4);
+}
+
+/* ============================================================
+   ANIMATED GOLD ACCENT LINE
+   ============================================================ */
+@keyframes goldLineExpand {
+  from { width: 0; opacity: 0; }
+  to { width: 100%; opacity: 1; }
+}
+
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D4AF76, transparent);
+  animation: goldLineExpand 1.2s ease-out forwards;
+}
+
+/* ============================================================
+   FLOAT ANIMATIONS
+   ============================================================ */
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
 }
 
-.animate-float {
-  animation: floatSlow 4s ease-in-out infinite;
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+@keyframes floatIngredient {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.animate-float { animation: floatSlow 5s ease-in-out infinite; }
+.animate-float-fast { animation: floatMedium 3.5s ease-in-out infinite; }
+.animate-float-ingredient { animation: floatIngredient 6s ease-in-out infinite; }
+
+/* ============================================================
+   PLATE ROTATION ANIMATION
+   ============================================================ */
+@keyframes plateRotateIn {
+  from { transform: rotate(-8deg) scale(0.92); opacity: 0; }
+  to { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+.animate-plate-in {
+  animation: plateRotateIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ============================================================
+   SCROLL REVEAL (used with IntersectionObserver)
+   ============================================================ */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   IMAGE HOVER DEPTH EFFECT
+   ============================================================ */
+.img-hover-depth {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.img-hover-depth:hover {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 30px 60px rgba(6, 45, 38, 0.4);
+}
+
+/* ============================================================
+   EDITORIAL CLIP PATH REVEAL
+   ============================================================ */
+@keyframes clipReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+
+.animate-clip-reveal {
+  animation: clipReveal 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* ============================================================
+   ANIMATED UNDERLINE NAV LINK
+   ============================================================ */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 1.5px;
+  width: 0;
+  background: linear-gradient(90deg, #D4AF76, #F5DEB3);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline.active::after {
+  width: 100%;
+}
+
+/* ============================================================
+   NUMBER COUNTER ANIMATION
+   ============================================================ */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.counter-animate {
+  animation: countUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ============================================================
+   BENTO GRID
+   ============================================================ */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(220px, auto);
+  gap: 1rem;
+}
+
+/* ============================================================
+   CINEMATIC SECTION TRANSITIONS
+   ============================================================ */
+.section-cinematic {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================================
+   AMBIENT PARALLAX WRAPPER
+   ============================================================ */
+.parallax-container {
+  will-change: transform;
+}
+
+/* ============================================================
+   FOOD EXPERIENCE PARTICLES
+   ============================================================ */
+@keyframes particleDrift {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  33% { transform: translateY(-20px) translateX(8px) scale(1.1); opacity: 0.4; }
+  66% { transform: translateY(-35px) translateX(-5px) scale(0.9); opacity: 0.3; }
+  100% { transform: translateY(-55px) translateX(3px) scale(0.7); opacity: 0; }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleDrift 4s ease-out infinite;
+}
+
+/* ============================================================
+   SMOOTH PAGE TRANSITION
+   ============================================================ */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: pageEnter 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: #E8DDCB; }
+::-webkit-scrollbar-thumb {
+  background: #176B50;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 118, 0.3);
+}
+::-webkit-scrollbar-thumb:hover { background: #D4AF76; }
+
+/* ============================================================
+   PREFERS REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+::selection {
+  background: rgba(212, 175, 118, 0.3);
+  color: #062D26;
 }

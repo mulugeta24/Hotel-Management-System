@@ -1,119 +1,163 @@
-import React from 'react';
-import { ArrowRight, Award, Sparkles } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ArrowRight, Award, Users, Coffee } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+
+const stats = [
+  { value: '15+', label: 'Years of Hospitality', suffix: '' },
+  { value: '120+', label: 'Luxury Rooms', suffix: '' },
+  { value: '50K+', label: 'Happy Guests', suffix: '' },
+];
+
+const awards = [
+  { icon: Award, text: 'Forbes 5-Star 2025' },
+  { icon: Users, text: '50,000+ Guests Served' },
+  { icon: Coffee, text: 'Finest Ethiopian Coffee' },
+];
 
 export const WelcomeSection: React.FC = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(sectionRef, { once: true, margin: '-80px' });
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'end start'] });
+  const imgY = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+
   return (
-    <section className="py-24 sm:py-32 relative overflow-hidden bg-[#071521]">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/2 -left-48 w-96 h-96 bg-[#C9A227]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#0B1F33]/40 rounded-full blur-3xl pointer-events-none" />
+    <section
+      ref={sectionRef}
+      className="py-24 sm:py-32 relative overflow-hidden bg-[#FAF7F0]"
+    >
+      {/* Soft decorative background shape */}
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-[#E8DDCB]/40 clip-path-none pointer-events-none" style={{ clipPath: 'polygon(20% 0, 100% 0, 100% 100%, 0% 100%)' }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left Column: Visual Architectural Imagery */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
-              
-              {/* Main Primary Image */}
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#C9A227]/20 group">
-                <img
-                  src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80"
-                  alt="Habesha Grand Hotel Lobby & Interior Experience"
-                  className="w-full h-[450px] sm:h-[520px] object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071521]/80 via-transparent to-transparent" />
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
 
-              {/* Floating Floating Accent Card */}
-              <div className="absolute -bottom-6 -right-4 sm:-right-8 bg-[#0B1F33]/90 backdrop-blur-xl border border-[#C9A227]/40 p-5 rounded-2xl shadow-2xl max-w-[240px] sm:max-w-[280px]">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-full bg-[#C9A227]/10 flex items-center justify-center border border-[#C9A227]/40">
-                    <Award className="w-5 h-5 text-[#E3C766]" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white uppercase tracking-wider">Five-Star Rating</p>
-                    <p className="text-[11px] text-[#C9A227]">Forbes Travel Guide 2025</p>
-                  </div>
+          {/* Left: Stacked Images */}
+          <motion.div
+            className="relative"
+            style={{ y: imgY }}
+          >
+            {/* Main Image */}
+            <motion.div
+              className="relative rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(6,45,38,0.18)] border border-[#D4AF76]/20 group"
+              initial={{ opacity: 0, x: -40 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            >
+              <img
+                src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80"
+                alt="Habesha Grand Hotel Lobby"
+                className="w-full h-[480px] sm:h-[560px] object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#062D26]/30 via-transparent to-transparent" />
+            </motion.div>
+
+            {/* Floating secondary image */}
+            <motion.div
+              className="absolute -bottom-8 -right-6 sm:-right-10 w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden shadow-2xl border-2 border-white"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.7, delay: 0.4, ease: [0.76, 0, 0.24, 1] }}
+            >
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80"
+                alt="Hotel pool"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </motion.div>
+
+            {/* Award badge */}
+            <motion.div
+              className="absolute top-6 -left-5 sm:-left-8 glass-pearl px-4 py-3 rounded-2xl shadow-xl border border-[#D4AF76]/30 max-w-[200px]"
+              initial={{ opacity: 0, x: -20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.5 }}
+            >
+              <div className="flex items-center gap-2.5 mb-1">
+                <div className="w-8 h-8 rounded-full gradient-royal-emerald flex items-center justify-center shrink-0">
+                  <Award className="w-4 h-4 text-[#D4AF76]" />
                 </div>
-                <p className="text-[11px] text-slate-300 font-light leading-relaxed">
-                  Recognized for unparalleled personalized guest dedication &amp; bespoke private concierge.
-                </p>
+                <div>
+                  <p className="text-[10px] font-bold text-[#062D26] uppercase tracking-wider">Five-Star</p>
+                  <p className="text-[9px] text-[#B88646] font-semibold">Forbes Travel Guide 2025</p>
+                </div>
+              </div>
+              <p className="text-[10px] text-[#062D26]/60 leading-snug font-light">
+                Recognized for unparalleled personalized hospitality.
+              </p>
+            </motion.div>
+
+            {/* Gold corner ornament */}
+            <div className="absolute -top-5 -left-5 w-16 h-16 border-t-2 border-l-2 border-[#D4AF76]/50 rounded-tl-2xl pointer-events-none" />
+          </motion.div>
+
+          {/* Right: Text Content */}
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
+              <div className="flex items-center gap-2.5 mb-5">
+                <span className="w-8 h-px bg-[#B88646]" />
+                <span className="section-label-dark">The Habesha Grand Experience</span>
               </div>
 
-              {/* Decorative Gold Border Outline */}
-              <div className="absolute -top-4 -left-4 w-32 h-32 border-t-2 border-l-2 border-[#C9A227]/40 rounded-tl-3xl pointer-events-none -z-10" />
-            </div>
-          </div>
+              <h2
+                className="font-display font-bold text-[#062D26] leading-[1.08] tracking-tight mb-6"
+                style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)' }}
+              >
+                More Than a Stay.{' '}
+                <em className="text-emerald-gradient not-italic">A Place to Belong.</em>
+              </h2>
 
-          {/* Right Column: Introduction & Statistics */}
-          <div className="lg:col-span-6">
-            
-            {/* Small Gold Label */}
-            <div className="inline-flex items-center gap-2 mb-4">
-              <Sparkles className="w-4 h-4 text-[#C9A227]" />
-              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#C9A227]">
-                THE HABESHA GRAND EXPERIENCE
-              </span>
-            </div>
+              <p className="text-base sm:text-lg text-[#062D26]/70 font-light leading-relaxed mb-5">
+                From the moment you arrive, every detail is thoughtfully designed to make your stay effortless, comfortable, and memorable. We blend classical Ethiopian grand hospitality with modern bespoke luxury.
+              </p>
 
-            {/* Heading */}
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white tracking-tight leading-tight mb-6">
-              More Than a Stay. <br />
-              <span className="gold-gradient-text italic font-normal">A Place to Belong.</span>
-            </h2>
+              <p className="text-sm sm:text-base text-[#062D26]/55 font-light leading-relaxed mb-8">
+                Whether you are here for international business, an intimate retreat, or rejuvenating wellness, our dedicated ambassadors curate an experience precisely attuned to your rhythm.
+              </p>
 
-            {/* Paragraph */}
-            <p className="text-base sm:text-lg text-slate-300 font-light leading-relaxed mb-6">
-              From the moment you arrive, every detail is thoughtfully designed to make your stay effortless, comfortable, and memorable. We blend classical grand hospitality traditions with modern bespoke luxury.
-            </p>
+              {/* Awards row */}
+              <div className="flex flex-wrap gap-3 mb-8">
+                {awards.map(({ icon: Icon, text }) => (
+                  <div key={text} className="flex items-center gap-2 px-3.5 py-2 bg-[#E8DDCB]/60 rounded-full border border-[#D4AF76]/30">
+                    <Icon className="w-3.5 h-3.5 text-[#B88646] shrink-0" />
+                    <span className="text-xs font-semibold text-[#062D26]/75">{text}</span>
+                  </div>
+                ))}
+              </div>
 
-            <p className="text-sm sm:text-base text-slate-400 font-light leading-relaxed mb-8">
-              Whether you are here for international business diplomacy, an intimate romantic retreat, or rejuvenating wellness, our dedicated ambassadors curate an experience precisely attuned to your rhythm.
-            </p>
-
-            {/* Discover Story link */}
-            <div className="mb-10">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold tracking-wider text-[#E3C766] hover:text-white transition-colors group"
+                className="inline-flex items-center gap-2 text-sm font-bold tracking-wider text-[#176B50] hover:text-[#062D26] transition-colors group"
               >
                 <span>Discover Our Story</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1.5 text-[#C9A227]" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1.5" />
               </Link>
-            </div>
+            </motion.div>
 
-            {/* 3 Statistics */}
-            <div className="grid grid-cols-3 gap-4 pt-8 border-t border-[#C9A227]/20">
-              <div className="text-center sm:text-left">
-                <span className="block text-3xl sm:text-4xl font-serif font-bold text-[#E3C766] mb-1">
-                  15+
-                </span>
-                <span className="text-xs sm:text-sm text-slate-400 font-medium tracking-wide">
-                  Years of Hospitality
-                </span>
-              </div>
-
-              <div className="text-center sm:text-left border-l border-white/10 pl-3 sm:pl-5">
-                <span className="block text-3xl sm:text-4xl font-serif font-bold text-[#E3C766] mb-1">
-                  120+
-                </span>
-                <span className="text-xs sm:text-sm text-slate-400 font-medium tracking-wide">
-                  Luxury Rooms
-                </span>
-              </div>
-
-              <div className="text-center sm:text-left border-l border-white/10 pl-3 sm:pl-5">
-                <span className="block text-3xl sm:text-4xl font-serif font-bold text-[#E3C766] mb-1">
-                  50K+
-                </span>
-                <span className="text-xs sm:text-sm text-slate-400 font-medium tracking-wide">
-                  Happy Guests
-                </span>
-              </div>
-            </div>
-
+            {/* Stats */}
+            <motion.div
+              className="mt-10 pt-8 border-t border-[#D4AF76]/25 grid grid-cols-3 gap-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.5 }}
+            >
+              {stats.map((s, i) => (
+                <div key={i} className={i > 0 ? 'border-l border-[#D4AF76]/25 pl-4 sm:pl-6' : ''}>
+                  <span className="block font-display font-bold text-[#176B50] mb-1" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)' }}>
+                    {s.value}
+                  </span>
+                  <span className="text-[11px] sm:text-xs text-[#062D26]/55 font-semibold tracking-wide leading-tight block">
+                    {s.label}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
           </div>
 
         </div>

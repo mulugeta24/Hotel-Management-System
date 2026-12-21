@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
 
 interface SectionHeaderProps {
   label: string;
@@ -15,38 +17,49 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   align = 'center',
   light = false,
 }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, margin: '-50px' });
   const isCenter = align === 'center';
 
   return (
-    <div className={`mb-12 sm:mb-16 ${isCenter ? 'text-center mx-auto max-w-3xl' : 'max-w-2xl'}`}>
-      {/* Small Gold Label */}
-      <div className={`inline-flex items-center gap-2 mb-3 ${isCenter ? 'justify-center' : ''}`}>
-        <span className="w-6 h-[1px] bg-[#C9A227]" />
-        <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#C9A227]">
-          {label}
-        </span>
-        <span className="w-6 h-[1px] bg-[#C9A227]" />
+    <motion.div
+      ref={ref}
+      className={`mb-12 sm:mb-16 ${isCenter ? 'text-center mx-auto max-w-3xl' : 'max-w-2xl'}`}
+      initial={{ opacity: 0, y: 24 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+    >
+      {/* Label */}
+      <div className={`inline-flex items-center gap-2.5 mb-4 ${isCenter ? 'justify-center' : ''}`}>
+        <span className={`w-7 h-px ${light ? 'bg-[#B88646]' : 'bg-[#D4AF76]'}`} />
+        <span className={light ? 'section-label-dark' : 'section-label'}>{label}</span>
+        <span className={`w-7 h-px ${light ? 'bg-[#B88646]' : 'bg-[#D4AF76]'}`} />
       </div>
 
-      {/* Main Heading */}
+      {/* Heading */}
       <h2
-        className={`text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight mb-4 ${
-          light ? 'text-[#071521]' : 'text-white'
+        className={`font-display font-bold tracking-tight leading-tight mb-4 ${
+          light ? 'text-[#062D26]' : 'text-white'
         }`}
+        style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.75rem)' }}
       >
         {title}
       </h2>
 
+      {/* Gold accent line */}
+      <motion.div
+        className={`h-px w-16 ${isCenter ? 'mx-auto' : ''} mb-5 ${light ? 'bg-[#D4AF76]' : 'bg-[#D4AF76]/50'}`}
+        initial={{ width: 0 }}
+        animate={isInView ? { width: 64 } : {}}
+        transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
+      />
+
       {/* Subtitle */}
       {subtitle && (
-        <p
-          className={`text-base sm:text-lg font-light leading-relaxed ${
-            light ? 'text-slate-600' : 'text-slate-300'
-          }`}
-        >
+        <p className={`text-base sm:text-lg font-light leading-relaxed ${light ? 'text-[#062D26]/65' : 'text-[#E8DDCB]/75'}`}>
           {subtitle}
         </p>
       )}
-    </div>
+    </motion.div>
   );
 };

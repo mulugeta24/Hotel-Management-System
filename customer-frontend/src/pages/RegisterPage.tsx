@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { Crown, Lock, Mail, User, Phone, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Lock, Mail, User, Phone, ArrowRight, CheckCircle2, Leaf } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 export const RegisterPage: React.FC = () => {
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' });
@@ -13,116 +14,83 @@ export const RegisterPage: React.FC = () => {
     setRegistered(true);
   };
 
+  const inputClass = "w-full bg-[#FAF7F0] border border-[#E8DDCB] rounded-xl pl-10 pr-4 py-3 text-sm text-[#062D26] placeholder-[#062D26]/30 focus:outline-none focus:border-[#D4AF76] focus:ring-2 focus:ring-[#D4AF76]/15 transition-colors";
+
   return (
-    <div className="min-h-screen bg-[#071521] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#FAF7F0] flex flex-col">
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center pt-32 pb-20 px-4">
-        <div className="w-full max-w-md bg-[#0B1F33] p-8 sm:p-10 rounded-3xl border border-[#C9A227]/40 shadow-2xl">
-          
-          <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-full border border-[#C9A227] flex items-center justify-center bg-[#071521] mx-auto mb-4">
-              <Crown className="w-7 h-7 text-[#E3C766]" />
+        <motion.div
+          className="w-full max-w-md"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+        >
+          <div className="bg-white rounded-3xl border border-[#E8DDCB] shadow-[0_20px_60px_rgba(6,45,38,0.1)] p-8 sm:p-10">
+            <div className="text-center mb-8">
+              <div className="w-14 h-14 rounded-full gradient-royal-emerald flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <Leaf className="w-7 h-7 text-[#D4AF76]" />
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#062D26] mb-1">
+                Join Privilege Club
+              </h1>
+              <p className="section-label-dark">Exclusive Guest Privileges &amp; Rewards</p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-1">
-              Join Privilege Club
-            </h1>
-            <p className="text-xs text-[#C9A227] tracking-widest uppercase font-semibold">
-              EXCLUSIVE GUEST PRIVILEGES &amp; REWARDS
-            </p>
-          </div>
 
-          {registered ? (
-            <div className="text-center py-6">
-              <div className="w-16 h-16 rounded-full bg-[#C9A227]/20 border border-[#C9A227] flex items-center justify-center mx-auto mb-4 text-[#E3C766]">
-                <CheckCircle2 className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-serif font-bold text-white mb-2">Membership Activated</h3>
-              <p className="text-xs text-slate-300 mb-6">Welcome to Habesha Grand Privilege Club. Your 10% direct booking discount has been unlocked.</p>
-              <Link to="/" className="gold-button inline-block px-6 py-2.5 rounded-full text-xs font-bold uppercase">
-                Explore The Hotel
-              </Link>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs text-slate-300 mb-1">Full Name</label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    required
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Baron Arthur Kensington"
-                    className="w-full bg-[#071521] border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-[#C9A227]"
-                  />
+            {registered ? (
+              <div className="text-center py-6">
+                <div className="w-16 h-16 rounded-full bg-[#176B50]/10 border border-[#176B50]/30 flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 className="w-8 h-8 text-[#176B50]" />
                 </div>
-              </div>
-
-              <div>
-                <label className="block text-xs text-slate-300 mb-1">Email Address</label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="kensington@diplomat.com"
-                    className="w-full bg-[#071521] border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-[#C9A227]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs text-slate-300 mb-1">Phone Number</label>
-                <div className="relative">
-                  <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="tel"
-                    required
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+251 91 123 4567"
-                    className="w-full bg-[#071521] border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-[#C9A227]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs text-slate-300 mb-1">Password</label>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="password"
-                    required
-                    value={form.password}
-                    onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    placeholder="••••••••••••"
-                    className="w-full bg-[#071521] border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-[#C9A227]"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="gold-button w-full py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-xl mt-6"
-              >
-                <span>Create Privilege Account</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <div className="text-center pt-4 border-t border-white/10 text-xs text-slate-400">
-                <span>Already have a membership? </span>
-                <Link to="/login" className="text-[#E3C766] font-bold hover:underline">
-                  Sign In
+                <h3 className="text-xl font-display font-bold text-[#062D26] mb-2">Membership Activated</h3>
+                <p className="text-xs text-[#062D26]/55 mb-6 leading-relaxed">Welcome to Habesha Grand Privilege Club. Your 10% direct booking discount has been unlocked.</p>
+                <Link to="/" className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold uppercase">
+                  Explore The Hotel
                 </Link>
               </div>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {[
+                  { label: 'Full Name', name: 'name', type: 'text', icon: User, placeholder: 'Baron Arthur Kensington' },
+                  { label: 'Email Address', name: 'email', type: 'email', icon: Mail, placeholder: 'kensington@diplomat.com' },
+                  { label: 'Phone Number', name: 'phone', type: 'tel', icon: Phone, placeholder: '+251 91 123 4567' },
+                  { label: 'Password', name: 'password', type: 'password', icon: Lock, placeholder: '••••••••••••' },
+                ].map(({ label, name, type, icon: Icon, placeholder }) => (
+                  <div key={name}>
+                    <label className="block text-xs text-[#062D26]/70 font-semibold mb-1.5">{label}</label>
+                    <div className="relative">
+                      <Icon className="w-4 h-4 text-[#B88646] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type={type}
+                        required
+                        value={form[name as keyof typeof form]}
+                        onChange={(e) => setForm({ ...form, [name]: e.target.value })}
+                        placeholder={placeholder}
+                        className={inputClass}
+                      />
+                    </div>
+                  </div>
+                ))}
 
-        </div>
+                <button
+                  type="submit"
+                  className="btn-primary w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg mt-6"
+                >
+                  <span>Create Privilege Account</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <div className="text-center pt-4 border-t border-[#E8DDCB] text-xs text-[#062D26]/50">
+                  Already have a membership?{' '}
+                  <Link to="/login" className="text-[#176B50] font-bold hover:text-[#062D26] transition-colors">
+                    Sign In
+                  </Link>
+                </div>
+              </form>
+            )}
+          </div>
+        </motion.div>
       </main>
 
       <Footer />
