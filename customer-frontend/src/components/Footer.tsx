@@ -116,8 +116,9 @@ export const Footer: React.FC = () => {
             <ul className="space-y-3 text-sm">
               {[
                 { label: 'Rooms & Suites', href: '/rooms' },
-                { label: 'Dining & Lounges', href: '/dining' },
-                { label: 'Facilities & Spa', href: '/facilities' },
+                { label: 'Dining & Beverages', href: '/dining' },
+                { label: 'Hotel Services', href: '/services' },
+                { label: 'Weddings & Events', href: '/events' },
                 { label: 'Curated Experiences', href: '/experiences' },
                 { label: 'Special Offers', href: '/offers' },
               ].map((l) => (

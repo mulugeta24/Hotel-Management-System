@@ -12,19 +12,14 @@ import { ContactPage } from './pages/ContactPage';
 import { BookingPage } from './pages/BookingPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { EventsPage } from './pages/EventsPage';
 
-// Scroll to top upon route change
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
-
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'smooth',
-    });
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   }, [pathname]);
-
   return null;
 };
 
@@ -38,7 +33,9 @@ export function App() {
         <Route path="/rooms/:id" element={<RoomDetailPage />} />
         <Route path="/dining" element={<DiningPage />} />
         <Route path="/facilities" element={<FacilitiesPage />} />
+        <Route path="/services" element={<ServicesPage />} />
         <Route path="/experiences" element={<ExperiencesPage />} />
+        <Route path="/events" element={<EventsPage />} />
         <Route path="/offers" element={<OffersPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />

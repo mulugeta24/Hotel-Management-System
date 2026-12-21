@@ -11,7 +11,7 @@ export const Gallery: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-60px' });
 
-  const categories = ['All', 'Exterior', 'Lobby', 'Rooms', 'Restaurant', 'Pool', 'Spa', 'Events'];
+  const categories = ['All', 'Exterior', 'Lobby', 'Rooms', 'Restaurant', 'Pool', 'Spa', 'Events', 'Ethiopian Food', 'Coffee', 'Beverages', 'Weddings', 'People & Lifestyle'];
 
   const filteredItems = selectedFilter === 'All'
     ? galleryData
