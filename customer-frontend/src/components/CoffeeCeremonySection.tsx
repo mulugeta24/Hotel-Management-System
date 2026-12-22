@@ -1,118 +1,97 @@
 import React, { useRef } from 'react';
-import { motion, useInView, useScroll, useTransform } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import { ArrowRight, Coffee } from 'lucide-react';
 
-// Floating coffee bean
-const CoffeeBean: React.FC<{ delay: number; x: number; y: number; size: number }> = ({ delay, x, y, size }) => {
-  const rm = useReducedMotion();
-  return (
-    <motion.div
-      className="absolute rounded-full pointer-events-none"
-      style={{
-        left: `${x}%`, top: `${y}%`,
-        width: size, height: size * 0.65,
-        background: 'radial-gradient(ellipse, #6F4E37, #291C17)',
-        border: '1px solid rgba(198,139,89,0.3)',
-      }}
-      animate={rm ? {} : {
-        y: [0, -12, 0],
-        rotate: [0, 15, -10, 0],
-        opacity: [0.5, 0.9, 0.5],
-      }}
-      transition={{ delay, duration: 5 + delay, repeat: Infinity, ease: 'easeInOut' }}
-    />
-  );
-};
-
-// Steam particle
-const Steam: React.FC<{ delay: number; x: number }> = ({ delay, x }) => {
-  const rm = useReducedMotion();
-  if (rm) return null;
-  return (
-    <motion.div
-      className="absolute pointer-events-none rounded-full"
-      style={{ left: `${x}%`, bottom: '52%', width: 3, height: 20, background: 'rgba(255,255,255,0.08)' }}
-      animate={{ y: [0, -40], opacity: [0.5, 0], scaleX: [1, 2.5], scaleY: [1, 1.5] }}
-      transition={{ delay, duration: 2.5, repeat: Infinity, ease: 'easeOut' }}
-    />
-  );
-};
+const coffeeItems = [
+  { nameEn: 'Jebena Bunna', nameAm: 'ጀበና ቡና', price: '$18', priceETB: 'ETB 1,015', desc: 'Full traditional 3-round ceremony', featured: true },
+  { nameEn: 'Ethiopian Espresso', nameAm: 'ቡና (ኤስፕሬሶ)', price: '$6', priceETB: 'ETB 340', desc: 'Single-origin Yirgacheffe', featured: false },
+  { nameEn: 'Macchiato', nameAm: 'ማቺያቶ', price: '$5', priceETB: 'ETB 280', desc: "Ethiopia's most popular coffee", featured: true },
+  { nameEn: 'Cappuccino', nameAm: 'ካፑቺኖ', price: '$7', priceETB: 'ETB 395', desc: 'Double espresso, steamed milk', featured: false },
+  { nameEn: 'Ethiopian Tea', nameAm: 'ሻይ', price: '$4', priceETB: 'ETB 225', desc: 'Spiced ginger or cinnamon', featured: false },
+  { nameEn: 'Hot Chocolate', nameAm: 'ሆት ቸኮሌት', price: '$8', priceETB: 'ETB 450', desc: 'Dark cocoa with fresh cream', featured: false },
+];
 
 export const CoffeeCeremonySection: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], [-30, 30]);
-  const rm = useReducedMotion();
-
-  const coffeeItems = [
-    { nameEn: 'Jebena Bunna', nameAm: 'ጀበና ቡና', price: '$18 / ETB 1,015', desc: 'Full traditional ceremony — 3 rounds' },
-    { nameEn: 'Ethiopian Espresso', nameAm: 'ቡና (ኤስፕሬሶ)', price: '$6 / ETB 340', desc: 'Single-origin Yirgacheffe' },
-    { nameEn: 'Macchiato', nameAm: 'ማቺያቶ', price: '$5 / ETB 280', desc: 'Ethiopia\'s most popular coffee' },
-    { nameEn: 'Cappuccino', nameAm: 'ካፑቺኖ', price: '$7 / ETB 395', desc: 'Double espresso with steamed milk' },
-    { nameEn: 'Ethiopian Tea', nameAm: 'ሻይ', price: '$4 / ETB 225', desc: 'Spiced ginger or cinnamon tea' },
-    { nameEn: 'Hot Chocolate', nameAm: 'ሆት ቸኮሌት', price: '$8 / ETB 450', desc: 'Rich dark cocoa with fresh cream' },
-  ];
 
   return (
-    <section ref={ref} className="relative py-24 sm:py-32 overflow-hidden" aria-label="Ethiopian Coffee Ceremony">
-      {/* Parallax background */}
-      <motion.div className="absolute inset-0 z-0" style={{ y: rm ? 0 : bgY }}>
-        <img
-          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=2000&q=80"
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover scale-110"
-          loading="lazy"
-        />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(41,28,23,0.95) 0%, rgba(111,78,55,0.80) 50%, rgba(41,28,23,0.90) 100%)' }} />
-      </motion.div>
+    <section ref={ref} className="relative py-20 sm:py-28 bg-[#FBF6F0] overflow-hidden" aria-label="Ethiopian Coffee">
 
-      {/* Floating coffee beans */}
-      {[[8, 12, 14], [85, 20, 10], [15, 70, 12], [80, 65, 16], [45, 8, 11], [60, 80, 9]].map(([x, y, s], i) => (
-        <CoffeeBean key={i} delay={i * 0.6} x={x} y={y} size={s} />
-      ))}
+      {/* Warm decorative background */}
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-30 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #C68B5930, transparent 70%)', transform: 'translate(30%, -30%)' }} />
+      <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full blur-3xl opacity-20 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #6F4E3720, transparent 70%)', transform: 'translate(-20%, 20%)' }} />
 
-      {/* Steam */}
-      {[42, 48, 54].map((x, i) => <Steam key={i} delay={i * 0.5} x={x} />)}
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
-          {/* Left: headline */}
+          {/* Left: hero coffee image + headline */}
           <motion.div
-            initial={{ opacity: 0, x: -32 }}
+            initial={{ opacity: 0, x: -24 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="flex items-center gap-3 mb-5">
-              <span className="w-10 h-px bg-[#C68B59]/50" />
-              <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[#C68B59]/80">Ethiopian Coffee Experience</span>
+            transition={{ duration: 0.7 }}>
+
+            <div className="relative rounded-3xl overflow-hidden mb-8"
+              style={{ boxShadow: '0 24px 60px rgba(111,78,55,0.2)' }}>
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+                alt="Ethiopian Coffee Ceremony"
+                className="w-full h-72 sm:h-80 object-cover"
+                loading="lazy"
+              />
+              {/* Warm light overlay — not dark */}
+              <div className="absolute inset-0"
+                style={{ background: 'linear-gradient(to top, rgba(251,246,240,0.7) 0%, transparent 60%)' }} />
+
+              <div className="absolute bottom-5 left-6">
+                <p className="font-display font-bold text-[#101614] text-2xl">Jebena Bunna</p>
+                <p className="font-ethiopic text-sm" style={{ color: '#C68B59' }}>ቡና ሥርዓት</p>
+              </div>
+
+              {/* Floating badge */}
+              <div className="absolute top-5 right-5 bg-white rounded-2xl px-4 py-2.5 shadow-lg"
+                style={{ border: '1.5px solid #C68B5925' }}>
+                <p className="text-[8px] font-bold tracking-widest uppercase text-[#6F4E37]/60">From</p>
+                <p className="font-display font-bold text-[#C68B59]" style={{ fontSize: '1.4rem' }}>$18</p>
+              </div>
             </div>
 
-            <h2 className="font-display font-bold text-white leading-tight mb-3"
-              style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)' }}>
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: '#F3E8D8' }}>
+                <Coffee className="w-4.5 h-4.5 text-[#6F4E37]" style={{ width: 18, height: 18 }} />
+              </div>
+              <div>
+                <p className="text-[9px] font-bold tracking-[0.25em] uppercase text-[#C68B59]">Ethiopian Coffee Experience</p>
+              </div>
+            </div>
+
+            <h2 className="font-display font-bold text-[#101614] leading-tight mb-3"
+              style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)' }}>
               From the Birthplace
               <br />
-              <em className="not-italic" style={{ color: '#C68B59' }}>of Coffee.</em>
+              <span className="italic" style={{ color: '#C68B59' }}>of Coffee.</span>
             </h2>
 
-            <p className="text-[#C68B59]/80 font-display italic text-xl mb-5 font-light">
-              More Than Coffee. A Moment of Connection.
+            <p className="text-sm text-[#062D26]/55 font-light leading-relaxed mb-3 max-w-md">
+              <em style={{ color: '#C68B59' }} className="not-italic font-medium">More Than Coffee. A Moment of Connection.</em>
+            </p>
+            <p className="text-sm text-[#062D26]/55 font-light leading-relaxed mb-7 max-w-md">
+              Ethiopia is the birthplace of coffee. Our traditional Jebena Bunna ceremony transforms the act of drinking coffee into a cultural ritual — roasting, grinding, and pouring three ceremonial rounds with frankincense.
             </p>
 
-            <p className="text-[#E8DDCB]/65 text-base font-light leading-relaxed mb-8 max-w-md">
-              Ethiopia is the birthplace of coffee. At Habesha Grand, our traditional Jebena Bunna ceremony transforms the act of drinking coffee into a cultural ritual — roasting, grinding, and pouring three ceremonial rounds with frankincense and artisan sweets.
-            </p>
-
-            <div className="flex gap-4">
-              <Link to="/dining" className="btn-luxury px-6 py-3.5 rounded-full text-xs font-bold tracking-wider flex items-center gap-2 group">
-                <span>View Coffee Menu</span>
+            <div className="flex gap-3">
+              <Link to="/dining"
+                className="flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase text-white group transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                style={{ background: 'linear-gradient(135deg, #6F4E37, #C68B59)' }}>
+                View Coffee Menu
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link to="/contact" className="btn-secondary px-6 py-3.5 rounded-full text-xs font-semibold tracking-wider">
+              <Link to="/contact"
+                className="flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase text-[#6F4E37] border-2 hover:bg-[#F3E8D8] transition-all"
+                style={{ borderColor: '#6F4E3730' }}>
                 Book Ceremony
               </Link>
             </div>
@@ -120,33 +99,41 @@ export const CoffeeCeremonySection: React.FC = () => {
 
           {/* Right: coffee menu grid */}
           <motion.div
-            initial={{ opacity: 0, x: 32 }}
+            initial={{ opacity: 0, x: 24 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-3"
-          >
-            {coffeeItems.map((item, i) => (
-              <motion.div
-                key={item.nameEn}
-                className="glass-dark p-4 rounded-2xl border border-[#C68B59]/15 hover:border-[#C68B59]/40 transition-all duration-300 group"
-                initial={{ opacity: 0, y: 16 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.08 + 0.3 }}
-                whileHover={rm ? {} : { y: -3 }}
-              >
-                <p className="font-display font-bold text-white text-base mb-0.5 group-hover:text-[#C68B59] transition-colors">
-                  {item.nameEn}
-                </p>
-                <p className="font-ethiopic text-[#C68B59]/70 text-sm mb-2">{item.nameAm}</p>
-                <p className="text-[#E8DDCB]/45 text-xs font-light mb-2">{item.desc}</p>
-                <p className="text-[#C68B59] text-xs font-bold tracking-wider">{item.price}</p>
-              </motion.div>
-            ))}
+            transition={{ duration: 0.7, delay: 0.15 }}>
+            <p className="text-[9px] font-bold tracking-[0.25em] uppercase text-[#C68B59] mb-5">Our Coffee Menu</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {coffeeItems.map((item, i) => (
+                <motion.div key={item.nameEn}
+                  className="bg-white rounded-2xl p-4 group cursor-pointer transition-all hover:shadow-md hover:-translate-y-0.5"
+                  style={{ border: `1.5px solid ${item.featured ? '#C68B5930' : '#F0EDE8'}`, boxShadow: item.featured ? '0 4px 16px #C68B5912' : 'none' }}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.4, delay: i * 0.08 + 0.3 }}>
+                  {item.featured && (
+                    <span className="text-[8px] font-bold tracking-widest uppercase px-2 py-1 rounded-full mb-2 inline-block"
+                      style={{ background: '#F3E8D8', color: '#C68B59' }}>
+                      Popular
+                    </span>
+                  )}
+                  <p className="font-display font-bold text-[#101614] text-base mb-0.5 group-hover:text-[#6F4E37] transition-colors">
+                    {item.nameEn}
+                  </p>
+                  <p className="font-ethiopic text-xs text-[#C68B59] mb-1.5">{item.nameAm}</p>
+                  <p className="text-xs text-[#062D26]/45 font-light mb-2">{item.desc}</p>
+                  <div className="flex items-center justify-between">
+                    <p className="font-bold text-sm text-[#C68B59]">{item.price}</p>
+                    <p className="text-[9px] text-[#062D26]/30">{item.priceETB}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
 
-            {/* Alcohol-free note */}
-            <div className="sm:col-span-2 glass-dark p-3.5 rounded-xl border border-white/5 text-center">
-              <p className="text-[9px] text-[#E8DDCB]/35 font-medium tracking-wider uppercase">
-                All coffee and tea beverages are non-alcoholic · Served daily from 06:00 AM – 10:00 PM
+            <div className="mt-4 p-3.5 rounded-xl"
+              style={{ background: '#F3E8D8', border: '1px solid #C68B5920' }}>
+              <p className="text-[9px] text-[#6F4E37]/60 font-medium tracking-wider uppercase text-center">
+                All beverages non-alcoholic · Served daily 06:00 AM – 10:00 PM
               </p>
             </div>
           </motion.div>

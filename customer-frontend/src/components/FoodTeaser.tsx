@@ -1,68 +1,47 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Utensils, Coffee, Droplets } from 'lucide-react';
 
-const TEASERS = [
+const CATEGORIES = [
   {
-    nameEn: 'Beyaynetu',
-    nameAm: 'በያይነቱ',
-    emoji: '🫓',
+    label: 'Ethiopian Cuisine',
+    labelAm: 'ኢትዮጵያ ምግብ',
+    icon: Utensils,
+    color: '#E87532',
+    bg: '#FFF4EC',
+    items: [
+      { name: 'Beyaynetu', am: 'በያይነቱ', price: '$22', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Mekoreni', am: 'መኮረኒ', price: '$14', image: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Shiro', am: 'ሽሮ', price: '$16', image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Tibs & Siga', am: 'ጥብስ · ሥጋ', price: '$32', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=85' },
+    ],
+  },
+  {
+    label: 'Coffee & Tea',
+    labelAm: 'ቡና · ሻይ',
+    icon: Coffee,
+    color: '#6F4E37',
+    bg: '#FBF5ED',
+    items: [
+      { name: 'Jebena Bunna', am: 'ቡና ሥርዓት', price: '$18', image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Macchiato', am: 'ማቺያቶ', price: '$5', image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Cappuccino', am: 'ካፑቺኖ', price: '$7', image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Ethiopian Tea', am: 'ሻይ', price: '$4', image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=85' },
+    ],
+  },
+  {
+    label: 'Fresh Juices',
+    labelAm: 'ጁስ · ውሃ',
+    icon: Droplets,
     color: '#176B50',
-    bg: 'from-[#062D26] to-[#176B50]',
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80',
-    tag: 'Vegan · Fasting',
-    price: '$22',
-  },
-  {
-    nameEn: 'Mekoreni',
-    nameAm: 'መኮረኒ',
-    emoji: '🍝',
-    color: '#C9342F',
-    bg: 'from-[#2A0A06] to-[#C9342F]',
-    image: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=400&q=80',
-    tag: 'Everyday Favourite',
-    price: '$14',
-  },
-  {
-    nameEn: 'Tibs & Siga',
-    nameAm: 'ጥብስ · ሥጋ',
-    emoji: '🥩',
-    color: '#F6B85B',
-    bg: 'from-[#1A0C06] to-[#8B451F]',
-    image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=80',
-    tag: 'Siga & Grill',
-    price: '$32',
-  },
-  {
-    nameEn: 'Jebena Bunna',
-    nameAm: 'ቡና ሥርዓት',
-    emoji: '☕',
-    color: '#C68B59',
-    bg: 'from-[#110A05] to-[#6F4E37]',
-    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80',
-    tag: 'Cultural Experience',
-    price: '$18',
-  },
-  {
-    nameEn: 'Avocado Juice',
-    nameAm: 'አቮካዶ ጁስ',
-    emoji: '🥑',
-    color: '#20C997',
-    bg: 'from-[#061A10] to-[#176B50]',
-    image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=400&q=80',
-    tag: 'Fresh Pressed',
-    price: '$9',
-  },
-  {
-    nameEn: 'Shiro',
-    nameAm: 'ሽሮ',
-    emoji: '🏺',
-    color: '#F6B85B',
-    bg: 'from-[#1A0C06] to-[#B85C38]',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=80',
-    tag: 'Ethiopian Classic',
-    price: '$16',
+    bg: '#EEF8F3',
+    items: [
+      { name: 'Avocado Juice', am: 'አቮካዶ', price: '$9', image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Mango Juice', am: 'ማንጎ', price: '$8', image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Ethiopian Spris', am: 'ስፕሪስ', price: '$12', image: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=400&q=85' },
+      { name: 'Ambo Water', am: 'አምቦ ውሃ', price: '$4', image: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=85' },
+    ],
   },
 ];
 
@@ -71,113 +50,99 @@ export const FoodTeaser: React.FC = () => {
   const isInView = useInView(ref, { once: true, margin: '-40px' });
 
   return (
-    <section ref={ref} className="py-10 bg-[#101614] overflow-hidden" aria-label="Food & Beverages Overview">
+    <section ref={ref} className="bg-white py-14 overflow-hidden border-t border-b border-[#F0EDE8]" aria-label="Food & Drinks">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      {/* Heading strip */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-7 flex items-center justify-between">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
+          className="flex items-end justify-between mb-10"
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}>
-          <p className="text-[9px] font-bold tracking-[0.3em] uppercase text-[#D4AF76]/50 mb-1">Ethiopian Cuisine & Bar</p>
-          <h2 className="font-display font-bold text-white leading-tight" style={{ fontSize: 'clamp(1.3rem, 2.5vw, 1.9rem)' }}>
-            Authentic Flavors.{' '}
-            <span className="text-[#D4AF76]">Explore the Menu.</span>
-          </h2>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={isInView ? { opacity: 1, x: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}>
+          <div>
+            <p className="text-[9px] font-bold tracking-[0.3em] uppercase text-[#E87532] mb-2">Our Menu</p>
+            <h2 className="font-display font-bold text-[#101614] leading-tight"
+              style={{ fontSize: 'clamp(1.6rem, 3vw, 2.4rem)' }}>
+              Authentic Flavours,{' '}
+              <span style={{ color: '#176B50' }}>Extraordinary Taste.</span>
+            </h2>
+          </div>
           <Link to="/dining"
-            className="hidden sm:flex items-center gap-2 text-xs font-bold tracking-wider text-[#D4AF76]/70 hover:text-[#D4AF76] transition-colors group">
-            View Full Menu
-            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+            className="hidden sm:flex items-center gap-2 text-sm font-bold text-[#062D26]/60 hover:text-[#062D26] transition-colors group shrink-0 ml-6">
+            Full Menu
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </motion.div>
-      </div>
 
-      {/* Horizontal scroll food cards */}
-      <div className="pl-4 sm:pl-6 lg:pl-8 overflow-x-auto pb-3 hide-scrollbar">
-        <div className="flex gap-4" style={{ width: 'max-content', paddingRight: '2rem' }}>
-          {TEASERS.map((item, i) => (
-            <motion.div
-              key={item.nameEn}
-              className="relative rounded-2xl overflow-hidden cursor-pointer group shrink-0"
-              style={{ width: 180, height: 230 }}
-              initial={{ opacity: 0, y: 24, scale: 0.9 }}
-              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-              transition={{ duration: 0.55, delay: i * 0.08 }}
-              whileHover={{ y: -6, scale: 1.02 }}
-            >
-              <Link to="/dining" className="block w-full h-full">
-                {/* Background image */}
-                <img src={item.image} alt={item.nameEn}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
-                  loading="lazy" />
+        {/* Three category columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {CATEGORIES.map((cat, ci) => {
+            const Icon = cat.icon;
+            return (
+              <motion.div
+                key={cat.label}
+                className="rounded-2xl overflow-hidden border border-[#F0EDE8]"
+                style={{ background: cat.bg }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: ci * 0.1 }}>
 
-                {/* Gradient overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent`} />
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-500"
-                  style={{ background: `linear-gradient(135deg, ${item.color}, transparent)` }} />
-
-                {/* Content */}
-                <div className="absolute inset-0 p-4 flex flex-col justify-between">
-                  {/* Top */}
-                  <div className="flex items-start justify-between">
-                    <span className="text-xl">{item.emoji}</span>
-                    <span className="text-[8px] font-bold tracking-widest uppercase px-2 py-1 rounded-full"
-                      style={{ background: `${item.color}25`, color: item.color, border: `1px solid ${item.color}30` }}>
-                      {item.tag}
-                    </span>
+                {/* Category header */}
+                <div className="px-5 pt-5 pb-4 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl flex items-center justify-center"
+                    style={{ background: `${cat.color}15` }}>
+                    <Icon className="w-4.5 h-4.5" style={{ color: cat.color, width: 18, height: 18 }} />
                   </div>
-
-                  {/* Bottom */}
                   <div>
-                    <p className="font-display font-bold text-white text-base leading-tight">{item.nameEn}</p>
-                    <p className="font-ethiopic text-sm mb-1" style={{ color: item.color }}>{item.nameAm}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="font-display font-bold text-sm" style={{ color: item.color }}>{item.price}</span>
-                      <span className="text-[9px] text-white/40 font-medium tracking-wider uppercase">View →</span>
-                    </div>
+                    <p className="font-bold text-[#101614] text-sm">{cat.label}</p>
+                    <p className="font-ethiopic text-xs" style={{ color: cat.color }}>{cat.labelAm}</p>
                   </div>
+                  <Link to="/dining" className="ml-auto text-[9px] font-bold tracking-widest uppercase"
+                    style={{ color: cat.color }}>
+                    View All →
+                  </Link>
                 </div>
 
-                {/* Hover border glow */}
-                <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-opacity-100 transition-all duration-300"
-                  style={{ borderColor: `${item.color}50` }} />
-              </Link>
-            </motion.div>
-          ))}
+                {/* Food items */}
+                <div className="px-3 pb-4 space-y-2">
+                  {cat.items.map((item, ii) => (
+                    <motion.div
+                      key={item.name}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={isInView ? { opacity: 1, x: 0 } : {}}
+                      transition={{ duration: 0.4, delay: ci * 0.1 + ii * 0.07 + 0.2 }}>
+                      <Link to="/dining"
+                        className="flex items-center gap-3 p-3 rounded-xl bg-white hover:shadow-sm transition-all duration-200 group border border-transparent hover:border-[#E8DDCB]">
+                        <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0">
+                          <img src={item.image} alt={item.name}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                            loading="lazy" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-bold text-[#101614] group-hover:text-[#062D26] transition-colors truncate">{item.name}</p>
+                          <p className="font-ethiopic text-xs" style={{ color: cat.color }}>{item.am}</p>
+                        </div>
+                        <span className="text-sm font-bold shrink-0" style={{ color: cat.color }}>{item.price}</span>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
 
-          {/* View all card */}
-          <motion.div
-            className="relative rounded-2xl overflow-hidden cursor-pointer shrink-0 flex items-center justify-center"
-            style={{ width: 140, height: 230, background: 'linear-gradient(135deg, rgba(212,175,118,0.08), rgba(212,175,118,0.03))', border: '1px dashed rgba(212,175,118,0.25)' }}
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.6 }}>
-            <Link to="/dining" className="flex flex-col items-center gap-3 p-6 text-center">
-              <div className="w-12 h-12 rounded-full border border-[#D4AF76]/30 flex items-center justify-center">
-                <ArrowRight className="w-5 h-5 text-[#D4AF76]/60" />
-              </div>
-              <p className="text-xs font-bold text-[#D4AF76]/60 tracking-wider">Full Menu</p>
-            </Link>
-          </motion.div>
+                {/* CTA footer */}
+                <div className="px-5 pb-5">
+                  <Link to="/dining"
+                    className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold tracking-wider border-2 transition-all group"
+                    style={{ borderColor: `${cat.color}25`, color: cat.color, background: `${cat.color}08` }}>
+                    See All {cat.label}
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
-      </div>
 
-      {/* Mobile CTA */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5 sm:hidden">
-        <Link to="/dining"
-          className="flex items-center justify-center gap-2 py-3 rounded-xl border border-[#D4AF76]/25 text-xs font-bold text-[#D4AF76]/70 hover:text-[#D4AF76] transition-colors tracking-wider">
-          View Full Ethiopian Menu
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
       </div>
-
-      {/* Hide scrollbar CSS injection */}
-      <style>{`.hide-scrollbar::-webkit-scrollbar { display: none; } .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }`}</style>
     </section>
   );
 };

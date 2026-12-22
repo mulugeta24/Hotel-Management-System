@@ -1,196 +1,160 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ArrowRight, Flame, Wheat, Coffee, Star, Users, Leaf } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Flame, Wheat, Coffee, Star, Leaf, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-// ── Dish catalog ─────────────────────────────────────────────────────────────
+// ── Dishes ────────────────────────────────────────────────────────────────────
 const DISHES = [
   {
     id: 'mekoreni',
     nameEn: 'Mekoreni',
     nameAm: 'መኮረኒ',
-    headline: 'Simple Pleasures.\nExtraordinary Taste.',
+    headline: 'Simple Pleasures,',
+    headlineBold: 'Extraordinary Taste.',
     subtitle: 'Ethiopian-Style Macaroni',
-    description: 'Hand-crafted Ethiopian macaroni simmered in a rich tomato, garlic, and onion sauce — served on freshly baked injera for a uniquely satisfying fusion of cultures.',
-    ingredients: ['🍅 Tomato Sauce', '🫓 Fresh Injera', '🧄 Garlic', '🧅 Onion', '🌿 Basil'],
+    description: 'Hand-crafted Ethiopian macaroni simmered in a rich tomato and garlic sauce, served on freshly baked injera — a beloved fusion of cultures on one plate.',
+    ingredients: ['Tomato Sauce', 'Fresh Injera', 'Garlic', 'Basil', 'Onion'],
     price: '$14', priceETB: 'ETB 790',
     dietary: ['Vegetarian', 'Fasting option'],
-    image: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=1000&q=85',
-    personImage: 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=600&q=80',
-    bg: 'linear-gradient(135deg, #1A0A08 0%, #3D1008 60%, #1A0A08 100%)',
-    glow: 'rgba(201,52,47,0.25)',
+    image: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=900&q=90',
+    bgColor: '#FFF8F3',
+    accentBg: '#FFF1E6',
     accent: '#C9342F',
-    gold: '#F4C45E',
+    gold: '#E87532',
     icon: Wheat,
-    tag: '⭐ Everyday Favourite',
-    tagStyle: 'bg-[#C9342F]/20 text-[#F4C45E] border-[#C9342F]/30',
+    tag: 'Everyday Favourite',
+    sectionBg: '#FFFBF7',
   },
   {
     id: 'beyaynetu',
     nameEn: 'Beyaynetu',
     nameAm: 'በያይነቱ',
-    headline: 'Made to Share.\nMade to Remember.',
+    headline: 'Made to Share,',
+    headlineBold: 'Made to Remember.',
     subtitle: 'Ethiopian Vegetarian Platter',
-    description: 'A generous injera platter crowned with Shiro, Misir Wat, Kik Alicha, Gomen, Fosolia, and Azifa — a colourful celebration of Ethiopian fasting cuisine.',
-    ingredients: ['🫓 Injera', '🫘 Shiro', '🟤 Misir Wat', '🥬 Gomen', '🫘 Fosolia', '🌿 Azifa'],
+    description: 'A generous injera platter with Shiro, Misir Wat, Kik Alicha, Gomen, Fosolia, and Azifa — Ethiopia\'s most celebrated sharing dish, abundant and alive with flavour.',
+    ingredients: ['Fresh Injera', 'Shiro', 'Misir Wat', 'Gomen', 'Fosolia', 'Azifa'],
     price: '$22', priceETB: 'ETB 1,240',
     dietary: ['Vegan', 'Fasting', 'Sharing for 2–3'],
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85',
-    personImage: 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=600&q=80',
-    bg: 'linear-gradient(135deg, #071A10 0%, #0D3B22 60%, #071A10 100%)',
-    glow: 'rgba(23,107,80,0.3)',
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=90',
+    bgColor: '#F3FAF6',
+    accentBg: '#E8F5EE',
     accent: '#176B50',
     gold: '#20C997',
     icon: Leaf,
-    tag: '🌿 Vegan & Fasting',
-    tagStyle: 'bg-[#176B50]/20 text-[#20C997] border-[#176B50]/30',
+    tag: 'Vegan · Fasting',
+    sectionBg: '#F5FBF7',
   },
   {
     id: 'shiro',
     nameEn: 'Shiro',
     nameAm: 'ሽሮ',
-    headline: 'The Warmth of Home,\nElevated.',
+    headline: 'The Warmth of Home,',
+    headlineBold: 'Elevated.',
     subtitle: 'Creamy Chickpea Stew',
-    description: 'Velvety ground chickpea stew cooked with kibbeh, berbere, garlic, and aromatics. Served in a traditional clay pot with fresh injera — Ethiopia\'s ultimate comfort dish.',
-    ingredients: ['🫘 Chickpea Powder', '🧈 Kibbeh', '🌶 Berbere', '🧄 Garlic', '🫙 Clay Pot'],
+    description: 'Velvety ground chickpea stew cooked with kibbeh, berbere, and aromatics. Served in a traditional clay pot with fresh injera — Ethiopia\'s ultimate comfort dish.',
+    ingredients: ['Chickpea Powder', 'Niter Kibbeh', 'Berbere', 'Garlic', 'Green Pepper'],
     price: '$16', priceETB: 'ETB 900',
     dietary: ['Vegetarian', 'Fasting option'],
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=1000&q=85',
-    personImage: 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=600&q=80',
-    bg: 'linear-gradient(135deg, #1A0C06 0%, #3D1E0A 60%, #1A0C06 100%)',
-    glow: 'rgba(184,92,56,0.28)',
+    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=90',
+    bgColor: '#FDF7F3',
+    accentBg: '#FAEEE5',
     accent: '#B85C38',
-    gold: '#F6B85B',
+    gold: '#E87532',
     icon: Flame,
-    tag: '🏺 Ethiopian Classic',
-    tagStyle: 'bg-[#B85C38]/20 text-[#F6B85B] border-[#B85C38]/30',
+    tag: 'Ethiopian Classic',
+    sectionBg: '#FEF8F4',
   },
   {
     id: 'pasta-injera',
     nameEn: 'Pasta Be Injera',
     nameAm: 'ፓስታ በእንጀራ',
-    headline: 'Two Traditions.\nOne Extraordinary Flavor.',
+    headline: 'Two Traditions,',
+    headlineBold: 'One Extraordinary Flavour.',
     subtitle: 'Ethiopian Fusion Pasta',
-    description: 'Authentic Italian-inspired spaghetti with a rich Ethiopian tomato sauce, served alongside fresh hand-made injera. Where two great food cultures meet on one plate.',
-    ingredients: ['🍝 Spaghetti', '🍅 Tomato Sauce', '🫓 Fresh Injera', '🧄 Garlic', '🌿 Herbs'],
+    description: 'Italian spaghetti with a rich Ethiopian tomato sauce, served alongside fresh hand-made injera. Where two great food cultures meet on one extraordinary plate.',
+    ingredients: ['Spaghetti', 'Tomato Sauce', 'Fresh Injera', 'Garlic', 'Herbs'],
     price: '$15', priceETB: 'ETB 845',
     dietary: ['Vegetarian', 'Fasting option'],
-    image: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=1000&q=85',
-    personImage: 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=600&q=80',
-    bg: 'linear-gradient(135deg, #1A0808 0%, #3D1A0A 60%, #1A0808 100%)',
-    glow: 'rgba(201,52,47,0.2)',
+    image: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=900&q=90',
+    bgColor: '#FFF8F3',
+    accentBg: '#FFF0E8',
     accent: '#C9342F',
     gold: '#D4AF76',
     icon: Wheat,
-    tag: '🍝 Fusion Favourite',
-    tagStyle: 'bg-[#C9342F]/15 text-[#D4AF76] border-[#C9342F]/25',
+    tag: 'Fusion Favourite',
+    sectionBg: '#FFFAF6',
   },
   {
     id: 'tibs',
     nameEn: 'Tibs & Siga',
     nameAm: 'ጥብስ · ሥጋ',
-    headline: 'The Art of\nEthiopian Siga.',
+    headline: 'The Art of',
+    headlineBold: 'Ethiopian Siga.',
     subtitle: 'Prime Sautéed Beef',
-    description: 'Tender prime beef sautéed with rosemary, jalapeño, and onion in a hot clay pan. The definitive Ethiopian meat experience — served with fresh injera and salad.',
-    ingredients: ['🥩 Prime Beef', '🌿 Rosemary', '🌶 Jalapeño', '🧅 Onion', '🧈 Niter Kibbeh'],
+    description: 'Tender prime beef sautéed with rosemary, jalapeño, and onion in a hot clay pan. The definitive Ethiopian meat experience, served with fresh injera.',
+    ingredients: ['Prime Beef', 'Rosemary', 'Jalapeño', 'Onion', 'Niter Kibbeh'],
     price: '$32', priceETB: 'ETB 1,800',
-    dietary: ['Contains Meat', 'High Protein'],
-    image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1000&q=85',
-    personImage: 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=600&q=80',
-    bg: 'linear-gradient(135deg, #0D0906 0%, #2A1A0A 60%, #0D0906 100%)',
-    glow: 'rgba(139,69,31,0.28)',
+    dietary: ['High Protein', 'Gluten-Free'],
+    image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=90',
+    bgColor: '#FBF7F3',
+    accentBg: '#F5EDE3',
     accent: '#8B451F',
-    gold: '#F6B85B',
+    gold: '#D4AF76',
     icon: Flame,
-    tag: '🔥 Siga & Grill',
-    tagStyle: 'bg-[#8B451F]/20 text-[#F6B85B] border-[#8B451F]/30',
+    tag: 'Siga & Grill',
+    sectionBg: '#FCF8F4',
   },
   {
     id: 'bunna',
     nameEn: 'Ethiopian Coffee',
     nameAm: 'ቡና ሥርዓት',
-    headline: 'From the Birthplace\nof Coffee.',
+    headline: 'From the Birthplace',
+    headlineBold: 'of Coffee.',
     subtitle: 'Traditional Jebena Ceremony',
-    description: 'A three-round traditional Ethiopian coffee ceremony using freshly roasted Yirgacheffe beans, served with frankincense smoke and artisan sweets.',
-    ingredients: ['☕ Yirgacheffe Beans', '🫙 Frankincense', '🏺 Jebena Pot', '🍬 Artisan Sweets'],
+    description: 'A three-round traditional Ethiopian coffee ceremony using freshly roasted Yirgacheffe beans, served with frankincense smoke and artisan sweets. A cultural ritual.',
+    ingredients: ['Yirgacheffe Beans', 'Frankincense', 'Jebena Pot', 'Artisan Sweets'],
     price: '$18', priceETB: 'ETB 1,015',
-    dietary: ['Vegan', 'Non-alcoholic'],
-    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85',
-    personImage: 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=600&q=80',
-    bg: 'linear-gradient(135deg, #110A05 0%, #2D1A0A 60%, #110A05 100%)',
-    glow: 'rgba(111,78,55,0.3)',
+    dietary: ['Vegan', 'Non-Alcoholic'],
+    image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=90',
+    bgColor: '#FBF6F0',
+    accentBg: '#F3E8D8',
     accent: '#6F4E37',
     gold: '#C68B59',
     icon: Coffee,
-    tag: '☕ Cultural Experience',
-    tagStyle: 'bg-[#6F4E37]/20 text-[#C68B59] border-[#6F4E37]/30',
+    tag: 'Cultural Experience',
+    sectionBg: '#FCF7F1',
   },
 ];
 
-// ── Floating ingredient pill ─────────────────────────────────────────────────
-const FloatingPill: React.FC<{ text: string; delay: number; x: string; y: string; color: string; rm: boolean }> = ({ text, delay, x, y, color, rm }) => (
+// ── Floating ingredient tag ───────────────────────────────────────────────────
+const IngredientTag: React.FC<{ text: string; delay: number; x: string; y: string; accent: string; rm: boolean }> = ({ text, delay, x, y, accent, rm }) => (
   <motion.div
-    className="absolute glass-dark px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap border pointer-events-none select-none hidden lg:flex items-center gap-1"
-    style={{ left: x, top: y, color, borderColor: `${color}30`, zIndex: 20 }}
+    className="absolute px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg pointer-events-none select-none hidden lg:flex items-center gap-1.5 backdrop-blur-sm"
+    style={{ left: x, top: y, background: 'white', color: accent, border: `1.5px solid ${accent}25`, zIndex: 20, boxShadow: `0 4px 20px ${accent}15` }}
     initial={{ opacity: 0, scale: 0.5, y: 20 }}
-    animate={rm ? { opacity: 0.75 } : {
-      opacity: [0, 0.9, 0.9, 0],
-      scale: [0.7, 1, 1, 0.8],
-      y: [10, 0, -8, -20],
+    animate={rm ? { opacity: 0.9 } : {
+      opacity: [0, 1, 1, 0],
+      y: [15, 0, -8, -20],
+      scale: [0.7, 1, 1, 0.85],
     }}
-    transition={{ delay, duration: 5, repeat: Infinity, repeatDelay: 2 }}
+    transition={{ delay, duration: 5, repeat: Infinity, repeatDelay: 3, ease: 'easeInOut' }}
   >
+    <span className="w-2 h-2 rounded-full" style={{ background: accent }} />
     {text}
   </motion.div>
 );
 
-// ── Shimmer / steam for Shiro ────────────────────────────────────────────────
-const SteamLine: React.FC<{ delay: number; x: string; rm: boolean }> = ({ delay, x, rm }) => {
+// ── Shiro steam ───────────────────────────────────────────────────────────────
+const Steam: React.FC<{ delay: number; x: string; rm: boolean }> = ({ delay, x, rm }) => {
   if (rm) return null;
   return (
-    <motion.div
-      className="absolute pointer-events-none rounded-full"
-      style={{ left: x, bottom: '48%', width: 4, background: 'rgba(255,255,255,0.12)', zIndex: 15 }}
-      animate={{ height: [10, 50], y: [0, -60], opacity: [0.6, 0], scaleX: [1, 2.5] }}
-      transition={{ delay, duration: 2.8, repeat: Infinity, ease: 'easeOut' }}
+    <motion.div className="absolute pointer-events-none rounded-full"
+      style={{ left: x, bottom: '52%', width: 3, background: 'rgba(200,150,80,0.3)', zIndex: 15 }}
+      animate={{ height: [8, 40], y: [0, -50], opacity: [0.6, 0], scaleX: [1, 2] }}
+      transition={{ delay, duration: 2.5, repeat: Infinity, ease: 'easeOut' }}
     />
-  );
-};
-
-// ── Dish tab button ──────────────────────────────────────────────────────────
-const DishTab: React.FC<{ dish: typeof DISHES[0]; isActive: boolean; onClick: () => void }> = ({ dish, isActive, onClick }) => {
-  const Icon = dish.icon;
-  return (
-    <motion.button
-      onClick={onClick}
-      className={`group flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all duration-300 cursor-pointer w-full ${
-        isActive ? 'border-white/25 bg-white/8' : 'border-white/5 hover:border-white/12 hover:bg-white/4'
-      }`}
-      whileHover={{ x: 2 }}
-      transition={{ duration: 0.2 }}
-      aria-pressed={isActive}
-    >
-      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 ${
-        isActive ? '' : 'bg-white/6'
-      }`} style={isActive ? { background: `linear-gradient(135deg, ${dish.accent}, ${dish.gold})` } : {}}>
-        <Icon className={`w-4 h-4 ${isActive ? 'text-[#101614]' : 'text-white/40'}`} />
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className={`text-sm font-semibold truncate transition-colors ${isActive ? 'text-white' : 'text-white/50 group-hover:text-white/70'}`}>
-          {dish.nameEn}
-        </p>
-        <p className={`text-[11px] font-ethiopic mt-0.5 ${isActive ? '' : 'text-white/25'}`}
-          style={{ color: isActive ? dish.gold : undefined }}>
-          {dish.nameAm}
-        </p>
-      </div>
-      <span className={`text-xs font-bold transition-colors shrink-0 ${isActive ? '' : 'text-white/25'}`}
-        style={{ color: isActive ? dish.gold : undefined }}>
-        {dish.price}
-      </span>
-      {isActive && <motion.div className="w-1 h-1 rounded-full shrink-0" style={{ background: dish.gold }} layoutId="activeTab" />}
-    </motion.button>
   );
 };
 
@@ -199,326 +163,307 @@ interface Props { onReserve?: () => void }
 
 export const SignatureEthiopianShowcase: React.FC<Props> = ({ onReserve }) => {
   const [active, setActive] = useState(0);
-  const [showPerson, setShowPerson] = useState(false);
   const [autoPlay, setAutoPlay] = useState(true);
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-80px' });
   const rm = useReducedMotion();
-
   const dish = DISHES[active];
+  const DishIcon = dish.icon;
 
-  // Auto-advance
   useEffect(() => {
     if (!autoPlay || rm) return;
     const t = setTimeout(() => setActive((p) => (p + 1) % DISHES.length), 7000);
     return () => clearTimeout(t);
   }, [active, autoPlay, rm]);
 
-  const select = useCallback((i: number) => {
-    setShowPerson(false);
-    setActive(i);
-    setAutoPlay(false);
-  }, []);
-
+  const select = useCallback((i: number) => { setActive(i); setAutoPlay(false); }, []);
   const goNext = () => select((active + 1) % DISHES.length);
   const goPrev = () => select((active - 1 + DISHES.length) % DISHES.length);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-hidden"
-      style={{ background: dish.bg }}
-      aria-label="Signature Ethiopian Food Showcase"
-    >
-      {/* Dynamic radial glow behind the food image */}
+    <section ref={sectionRef} className="relative overflow-hidden" aria-label="Signature Ethiopian Food">
+
+      {/* ── BRIGHT background transition ── */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={dish.id + '-glow'}
-          className="absolute inset-0 z-0 pointer-events-none"
-          style={{ background: `radial-gradient(ellipse 60% 70% at 65% 50%, ${dish.glow} 0%, transparent 70%)` }}
+          key={dish.id + '-bg'}
+          className="absolute inset-0 z-0"
+          style={{ background: dish.sectionBg }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: rm ? 0.1 : 1 }}
+          transition={{ duration: rm ? 0.1 : 0.7 }}
         />
       </AnimatePresence>
 
-      {/* Subtle noise grain texture */}
-      <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
-        style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E\")" }} />
+      {/* Decorative shapes */}
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none opacity-30 blur-3xl"
+        style={{ background: `radial-gradient(circle, ${dish.accent}18, transparent 70%)`, transform: 'translate(30%, -30%)' }} />
+      <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full pointer-events-none opacity-20 blur-3xl"
+        style={{ background: `radial-gradient(circle, ${dish.gold}20, transparent 70%)`, transform: 'translate(-20%, 20%)' }} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
 
-        {/* ── TOP HEADER ── */}
+        {/* ── SECTION HEADER ── */}
         <motion.div className="text-center mb-14"
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}>
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <span className="w-12 h-px" style={{ background: `${dish.gold}50` }} />
-            <span className="text-[9px] font-bold tracking-[0.3em] uppercase" style={{ color: `${dish.gold}80` }}>
+          transition={{ duration: 0.6 }}>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-5"
+            style={{ background: `${dish.accent}10`, border: `1px solid ${dish.accent}20` }}>
+            <DishIcon className="w-3.5 h-3.5" style={{ color: dish.accent }} />
+            <span className="text-[10px] font-bold tracking-[0.25em] uppercase" style={{ color: dish.accent }}>
               Authentic Ethiopian Cuisine
             </span>
-            <span className="w-12 h-px" style={{ background: `${dish.gold}50` }} />
           </div>
-          <h2 className="font-display font-bold text-white leading-[1.05]"
-            style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.8rem)' }}>
+          <h2 className="font-display font-bold text-[#101614] leading-tight"
+            style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}>
             Taste the Culture.{' '}
             <AnimatePresence mode="wait">
-              <motion.em
-                key={dish.id + '-headline-gold'}
+              <motion.span key={dish.id + '-title-accent'}
                 className="not-italic"
-                style={{ color: dish.gold }}
-                initial={{ opacity: 0, y: 10 }}
+                style={{ color: dish.accent }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.5 }}>
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.4 }}>
                 Feel the Experience.
-              </motion.em>
+              </motion.span>
             </AnimatePresence>
           </h2>
-          <motion.p className="mt-3 text-base font-light max-w-md mx-auto"
-            style={{ color: 'rgba(232,221,203,0.6)' }}
-            initial={{ opacity: 0 }} animate={isInView ? { opacity: 1 } : {}} transition={{ delay: 0.3, duration: 0.7 }}>
+          <p className="mt-3 text-base text-[#062D26]/55 font-light max-w-md mx-auto">
             Authentic Ethiopian cuisine and unforgettable hospitality.
-          </motion.p>
+          </p>
         </motion.div>
 
-        {/* ── MAIN SPLIT LAYOUT ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* ── MAIN LAYOUT ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
-          {/* LEFT — tab list */}
-          <motion.div className="lg:col-span-3 order-3 lg:order-1"
-            initial={{ opacity: 0, x: -20 }}
+          {/* LEFT — text */}
+          <motion.div className="lg:col-span-5 order-2 lg:order-1"
+            initial={{ opacity: 0, x: -24 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.15 }}>
-            <p className="text-[9px] font-bold tracking-widest uppercase mb-3" style={{ color: 'rgba(212,175,118,0.5)' }}>
-              Choose a Dish
-            </p>
-            <div className="flex flex-col gap-1.5">
-              {DISHES.map((d, i) => <DishTab key={d.id} dish={d} isActive={i === active} onClick={() => select(i)} />)}
-            </div>
-          </motion.div>
-
-          {/* CENTER — hero image */}
-          <div className="lg:col-span-5 order-1 lg:order-2 relative">
-            <div className="relative mx-auto max-w-sm lg:max-w-none">
-
-              {/* Main food plate */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={dish.id + (showPerson ? '-p' : '-f')}
-                  className="relative rounded-[2rem] overflow-hidden cursor-pointer select-none"
-                  style={{ boxShadow: `0 30px 80px rgba(0,0,0,0.7), 0 0 60px ${dish.glow}` }}
-                  initial={{ opacity: 0, scale: rm ? 1 : 0.9, rotate: rm ? 0 : showPerson ? 3 : -3 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: rm ? 1 : 0.92, rotate: rm ? 0 : showPerson ? -3 : 3 }}
-                  transition={{ duration: rm ? 0.1 : 0.65, ease: [0.34, 1.56, 0.64, 1] }}
-                  onClick={() => setShowPerson((p) => !p)}
-                  title={showPerson ? 'Show dish' : 'Show dining experience'}
-                >
-                  <motion.img
-                    src={showPerson ? dish.personImage : dish.image}
-                    alt={showPerson ? `Enjoying ${dish.nameEn}` : dish.nameEn}
-                    className="w-full object-cover"
-                    style={{ height: 'clamp(320px, 45vw, 480px)' }}
-                    loading="lazy"
-                    animate={rm ? {} : { scale: [1, 1.04, 1] }}
-                    transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-
-                  {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-
-                  {/* Bottom info bar */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <AnimatePresence mode="wait">
-                      <motion.div key={dish.id + '-label'}
-                        initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.4 }}>
-                        <p className="text-white font-display font-bold text-xl leading-tight">{dish.nameEn}</p>
-                        <p className="font-ethiopic text-sm" style={{ color: dish.gold }}>{dish.nameAm}</p>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-
-                  {/* Top tags */}
-                  <div className="absolute top-4 left-4 right-4 flex items-start justify-between">
-                    <span className={`text-[9px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full border backdrop-blur-md ${dish.tagStyle}`}>
-                      {dish.tag}
-                    </span>
-                    <button
-                      className="glass-dark px-3 py-1.5 rounded-full text-[9px] font-bold tracking-wider border border-white/15 text-white/70 hover:text-white transition-colors"
-                      onClick={(e) => { e.stopPropagation(); setShowPerson((p) => !p); }}
-                    >
-                      {showPerson ? '← Food' : 'Lifestyle →'}
-                    </button>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Floating ingredient pills */}
-              {dish.ingredients.slice(0, 3).map((ing, i) => (
-                <FloatingPill key={ing + dish.id} text={ing} delay={i * 0.7 + 0.5} rm={rm}
-                  x={i === 0 ? '-8%' : i === 1 ? '75%' : '-5%'}
-                  y={i === 0 ? '12%' : i === 1 ? '10%' : '62%'}
-                  color={i === 0 ? dish.accent : i === 1 ? dish.gold : 'rgba(232,221,203,0.8)'}
-                />
-              ))}
-
-              {/* Shiro steam */}
-              {dish.id === 'shiro' && ['38%', '48%', '58%'].map((x, i) => (
-                <SteamLine key={i} delay={i * 0.4} x={x} rm={rm} />
-              ))}
-
-              {/* Price chip floating top-right of image */}
-              <AnimatePresence mode="wait">
-                <motion.div key={dish.id + '-price-chip'}
-                  className="absolute -right-3 top-10 glass-dark rounded-2xl px-4 py-2.5 border hidden lg:block"
-                  style={{ borderColor: `${dish.gold}30`, zIndex: 25 }}
-                  initial={{ opacity: 0, x: 20, scale: 0.8 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: 20, scale: 0.8 }}
-                  transition={{ duration: 0.5, delay: 0.2 }}>
-                  <p className="text-[8px] text-white/35 uppercase tracking-wider">From</p>
-                  <p className="font-display font-bold leading-none" style={{ color: dish.gold, fontSize: '1.5rem' }}>{dish.price}</p>
-                  <p className="text-[9px] text-white/35">{dish.priceETB}</p>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Nav prev/next */}
-              <div className="absolute -left-4 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-2 z-30">
-                <button onClick={goPrev} aria-label="Previous dish"
-                  className="w-9 h-9 rounded-full glass-dark border border-white/15 text-white/60 hover:text-white hover:border-white/30 flex items-center justify-center transition-all cursor-pointer">
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button onClick={goNext} aria-label="Next dish"
-                  className="w-9 h-9 rounded-full glass-dark border border-white/15 text-white/60 hover:text-white hover:border-white/30 flex items-center justify-center transition-all cursor-pointer">
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-          </div>
-            </div>
-          </div>
-
-          {/* RIGHT — dish info panel */}
-          <div className="lg:col-span-4 order-2 lg:order-3">
+            transition={{ duration: 0.7, delay: 0.1 }}>
             <AnimatePresence mode="wait">
-              <motion.div key={dish.id + '-info'}
-                initial={{ opacity: 0, x: rm ? 0 : 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: rm ? 0 : -24 }}
-                transition={{ duration: 0.5 }}
-              >
+              <motion.div key={dish.id + '-text'}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.45 }}>
 
-                {/* Dish headline */}
-                <div className="mb-5">
-                  <p className="font-display font-bold leading-tight text-white"
-                    style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)' }}>
-                    {dish.headline.split('\n')[0]}
-                  </p>
-                  {dish.headline.split('\n')[1] && (
-                    <p className="font-display font-bold leading-tight"
-                      style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)', color: dish.gold }}>
-                      {dish.headline.split('\n')[1]}
-                    </p>
-                  )}
+                {/* Tag pill */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-5"
+                  style={{ background: `${dish.accentBg}`, border: `1px solid ${dish.accent}25` }}>
+                  <DishIcon className="w-3.5 h-3.5" style={{ color: dish.accent }} />
+                  <span className="text-[10px] font-bold tracking-widest uppercase" style={{ color: dish.accent }}>
+                    {dish.tag}
+                  </span>
                 </div>
 
-                <p className="text-[9px] font-bold tracking-widest uppercase mb-3" style={{ color: dish.accent }}>
-                  {dish.subtitle}
-                </p>
+                {/* Dish name */}
+                <h3 className="font-display font-bold text-[#101614] leading-tight mb-1"
+                  style={{ fontSize: 'clamp(2.2rem, 3.5vw, 3.2rem)' }}>
+                  {dish.nameEn}
+                </h3>
+                <p className="font-ethiopic text-xl mb-1" style={{ color: dish.accent }}>{dish.nameAm}</p>
+                <p className="text-xs font-semibold tracking-widest uppercase text-[#062D26]/40 mb-5">{dish.subtitle}</p>
 
-                <p className="text-sm font-light leading-relaxed mb-5" style={{ color: 'rgba(232,221,203,0.72)' }}>
+                {/* Headline lines */}
+                <div className="mb-5">
+                  <p className="font-display text-[#062D26]/70 leading-tight" style={{ fontSize: 'clamp(1.1rem, 2vw, 1.4rem)' }}>
+                    {dish.headline}
+                  </p>
+                  <p className="font-display font-bold italic leading-tight" style={{ fontSize: 'clamp(1.1rem, 2vw, 1.4rem)', color: dish.accent }}>
+                    {dish.headlineBold}
+                  </p>
+                </div>
+
+                <p className="text-sm text-[#062D26]/60 font-light leading-relaxed mb-6 max-w-sm">
                   {dish.description}
                 </p>
 
-                {/* Key ingredients */}
-                <div className="mb-5">
-                  <p className="text-[9px] font-bold tracking-widest uppercase mb-2.5" style={{ color: 'rgba(212,175,118,0.5)' }}>
-                    Key Ingredients
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {dish.ingredients.map((ing) => (
-                      <span key={ing} className="px-2.5 py-1.5 rounded-full text-[11px] font-medium border"
-                        style={{ background: `${dish.accent}10`, color: 'rgba(232,221,203,0.65)', borderColor: 'rgba(255,255,255,0.08)' }}>
-                        {ing}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Dietary badges */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {dish.dietary.map((d) => (
-                    <span key={d} className="px-2.5 py-1 rounded-full text-[10px] font-bold border"
-                      style={{ background: `${dish.accent}12`, color: dish.gold, borderColor: `${dish.accent}25` }}>
-                      ✓ {d}
+                {/* Ingredients */}
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {dish.ingredients.map((ing) => (
+                    <span key={ing}
+                      className="px-3 py-1.5 rounded-full text-xs font-medium"
+                      style={{ background: dish.accentBg, color: dish.accent, border: `1px solid ${dish.accent}20` }}>
+                      {ing}
                     </span>
                   ))}
                 </div>
 
-                {/* Social proof micro */}
-                <div className="flex items-center gap-3 mb-6 pb-5 border-b border-white/8">
-                  <div className="flex -space-x-1.5">
-                    {[1, 2, 3].map((n) => (
-                      <div key={n} className="w-6 h-6 rounded-full border border-black/20"
-                        style={{ background: `linear-gradient(135deg, ${dish.accent}, ${dish.gold})` }} />
-                    ))}
+                {/* Dietary */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {dish.dietary.map((d) => (
+                    <span key={d} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold"
+                      style={{ background: '#E8F5EE', color: '#176B50', border: '1px solid #176B5025' }}>
+                      <Check className="w-3 h-3" />
+                      {d}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Price + Stars */}
+                <div className="flex items-center gap-6 mb-7 pb-6 border-b border-[#E8DDCB]">
+                  <div>
+                    <p className="text-[9px] text-[#062D26]/35 uppercase tracking-widest mb-0.5">From</p>
+                    <p className="font-display font-bold text-[#062D26]" style={{ fontSize: '2rem' }}>{dish.price}</p>
+                    <p className="text-xs text-[#062D26]/35 font-medium">{dish.priceETB}</p>
                   </div>
-                  <div className="flex items-center gap-1">
-                    {[1,2,3,4,5].map((s) => <Star key={s} className="w-3 h-3 fill-[#D4AF76] text-[#D4AF76]" />)}
+                  <div>
+                    <div className="flex items-center gap-1 mb-1">
+                      {[1,2,3,4,5].map((s) => <Star key={s} className="w-3.5 h-3.5 fill-[#D4AF76] text-[#D4AF76]" />)}
+                    </div>
+                    <p className="text-xs text-[#062D26]/45 font-light">Guest favourite dish</p>
                   </div>
-                  <span className="text-[11px]" style={{ color: 'rgba(232,221,203,0.5)' }}>
-                    <Users className="w-3 h-3 inline mr-1" />Ordered today
-                  </span>
                 </div>
 
                 {/* CTA buttons */}
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <Link to="/dining"
-                    className="flex items-center justify-center gap-2 py-3.5 rounded-xl text-xs font-bold tracking-wider uppercase group transition-all"
-                    style={{ background: `linear-gradient(135deg, ${dish.accent}, ${dish.gold})`, color: '#101614' }}>
-                    <span>Explore Our Menu</span>
+                    className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase text-white group transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5"
+                    style={{ background: `linear-gradient(135deg, ${dish.accent}, ${dish.gold})` }}>
+                    Explore Our Menu
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </Link>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button onClick={onReserve}
-                      className="py-3 rounded-xl text-[11px] font-bold tracking-wider border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-all cursor-pointer">
-                      Reserve a Table
-                    </button>
-                    <Link to="/experiences"
-                      className="py-3 rounded-xl text-[11px] font-bold tracking-wider text-center border border-white/15 text-white/80 hover:text-white hover:border-white/30 transition-all">
-                      Discover Experiences
-                    </Link>
+                  <button onClick={onReserve}
+                    className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase text-[#062D26] border-2 border-[#E8DDCB] hover:border-[#D4AF76] hover:bg-[#FAF7F0] transition-all cursor-pointer">
+                    Reserve a Table
+                  </button>
+                </div>
+
+                {/* Dish navigation */}
+                <div className="flex items-center gap-3 mt-8">
+                  <button onClick={goPrev} aria-label="Previous"
+                    className="w-9 h-9 rounded-full border-2 border-[#E8DDCB] hover:border-[#D4AF76] flex items-center justify-center text-[#062D26]/50 hover:text-[#062D26] transition-all cursor-pointer">
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <div className="flex gap-1.5">
+                    {DISHES.map((_, i) => (
+                      <button key={i} onClick={() => select(i)}
+                        className="rounded-full transition-all duration-300 cursor-pointer"
+                        style={{
+                          width: i === active ? 24 : 7,
+                          height: 7,
+                          background: i === active ? dish.accent : '#E8DDCB',
+                        }} />
+                    ))}
                   </div>
+                  <button onClick={goNext} aria-label="Next"
+                    className="w-9 h-9 rounded-full border-2 border-[#E8DDCB] hover:border-[#D4AF76] flex items-center justify-center text-[#062D26]/50 hover:text-[#062D26] transition-all cursor-pointer">
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                  <span className="text-xs text-[#062D26]/30 ml-1">{active + 1}/{DISHES.length}</span>
+                  <button onClick={() => setAutoPlay(p => !p)}
+                    className="ml-auto text-[9px] font-bold tracking-widest uppercase text-[#062D26]/30 hover:text-[#062D26]/60 transition-colors cursor-pointer">
+                    {autoPlay ? '⏸' : '▶'}
+                  </button>
                 </div>
 
               </motion.div>
             </AnimatePresence>
+          </motion.div>
+
+          {/* RIGHT — large image */}
+          <div className="lg:col-span-7 order-1 lg:order-2 relative">
+            <div className="relative">
+
+              {/* Main food image — no dark overlay, clean and bright */}
+              <AnimatePresence mode="wait">
+                <motion.div key={dish.id + '-img'}
+                  className="relative rounded-3xl overflow-hidden"
+                  style={{ boxShadow: `0 24px 80px ${dish.accent}20, 0 8px 32px rgba(0,0,0,0.12)` }}
+                  initial={{ opacity: 0, scale: rm ? 1 : 0.94, x: rm ? 0 : 20 }}
+                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  exit={{ opacity: 0, scale: rm ? 1 : 0.94, x: rm ? 0 : -20 }}
+                  transition={{ duration: rm ? 0.1 : 0.6, ease: [0.34, 1.56, 0.64, 1] }}>
+
+                  <motion.img
+                    src={dish.image}
+                    alt={dish.nameEn}
+                    className="w-full object-cover"
+                    style={{ height: 'clamp(340px, 44vw, 520px)' }}
+                    loading="lazy"
+                    animate={rm ? {} : { scale: [1, 1.03, 1] }}
+                    transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+                  />
+
+                  {/* Minimal bottom fade — light not dark */}
+                  <div className="absolute bottom-0 left-0 right-0 h-32"
+                    style={{ background: `linear-gradient(to top, ${dish.sectionBg}90, transparent)` }} />
+
+                  {/* Bottom left dish label */}
+                  <div className="absolute bottom-5 left-6">
+                    <p className="font-display font-bold text-[#101614] text-2xl">{dish.nameEn}</p>
+                    <p className="font-ethiopic text-sm" style={{ color: dish.accent }}>{dish.nameAm}</p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Floating ingredient tags */}
+              {dish.ingredients.slice(0, 2).map((ing, i) => (
+                <IngredientTag key={ing + dish.id} text={ing} delay={i * 0.8 + 0.4} rm={rm}
+                  x={i === 0 ? '-4%' : '72%'}
+                  y={i === 0 ? '12%' : '8%'}
+                  accent={dish.accent}
+                />
+              ))}
+
+              {/* Shiro steam */}
+              {dish.id === 'shiro' && (
+                <>
+                  <Steam delay={0} x="40%" rm={rm} />
+                  <Steam delay={0.6} x="48%" rm={rm} />
+                  <Steam delay={1.1} x="55%" rm={rm} />
+                </>
+              )}
+
+              {/* Floating price badge */}
+              <AnimatePresence mode="wait">
+                <motion.div key={dish.id + '-badge'}
+                  className="absolute -right-4 top-16 hidden lg:block"
+                  initial={{ opacity: 0, x: 16, scale: 0.85 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: 16 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  style={{ zIndex: 25 }}>
+                  <div className="bg-white rounded-2xl px-4 py-3 shadow-xl"
+                    style={{ border: `2px solid ${dish.accent}20` }}>
+                    <p className="text-[8px] text-[#062D26]/35 uppercase tracking-wider">Starting from</p>
+                    <p className="font-display font-bold text-[#062D26]" style={{ fontSize: '1.6rem', color: dish.accent }}>{dish.price}</p>
+                    <p className="text-[9px] text-[#062D26]/35">{dish.priceETB}</p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Dish quick-select row below image */}
+              <div className="mt-5 grid grid-cols-6 gap-2">
+                {DISHES.map((d, i) => {
+                  const Icon = d.icon;
+                  const isAct = i === active;
+                  return (
+                    <button key={d.id} onClick={() => select(i)}
+                      className="flex flex-col items-center gap-1.5 p-2.5 rounded-xl transition-all duration-200 cursor-pointer border-2"
+                      style={{
+                        background: isAct ? d.accentBg : 'white',
+                        borderColor: isAct ? `${d.accent}40` : '#E8DDCB',
+                        boxShadow: isAct ? `0 4px 16px ${d.accent}15` : 'none',
+                      }}>
+                      <Icon className="w-4 h-4" style={{ color: isAct ? d.accent : '#062D26' + '50' }} />
+                      <p className="text-[9px] font-bold leading-tight text-center"
+                        style={{ color: isAct ? d.accent : '#062D26', opacity: isAct ? 1 : 0.5 }}>
+                        {d.nameEn.split(' ')[0]}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+            </div>
           </div>
-        </div>
 
-        {/* ── BOTTOM DOT INDICATORS ── */}
-        <div className="flex items-center justify-center gap-2 mt-12">
-          {DISHES.map((d, i) => (
-            <button key={d.id} onClick={() => select(i)} aria-label={`Go to ${d.nameEn}`}
-              className="rounded-full transition-all duration-400 cursor-pointer"
-              style={{
-                width: i === active ? 28 : 8,
-                height: 8,
-                background: i === active ? dish.gold : 'rgba(255,255,255,0.2)',
-              }}
-            />
-          ))}
-          <button
-            onClick={() => setAutoPlay((p) => !p)}
-            className="ml-3 text-[9px] font-bold tracking-widest uppercase border border-white/15 px-3 py-1 rounded-full cursor-pointer transition-colors hover:border-white/30"
-            style={{ color: 'rgba(255,255,255,0.4)' }}
-            aria-label={autoPlay ? 'Pause autoplay' : 'Resume autoplay'}>
-            {autoPlay ? '⏸ Pause' : '▶ Play'}
-          </button>
         </div>
-
       </div>
     </section>
   );
