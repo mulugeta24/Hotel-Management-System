@@ -14,6 +14,7 @@ import { WhyChooseUs } from '../components/WhyChooseUs';
 import { TestimonialsSection } from '../components/TestimonialCard';
 import { Gallery } from '../components/Gallery';
 import { CTASection } from '../components/CTASection';
+import { LuxuryBentoHighlights } from '../components/LuxuryBentoHighlights';
 import { Footer } from '../components/Footer';
 import { BookingModal } from '../components/BookingModal';
 import { MenuModal } from '../components/MenuModal';
@@ -193,6 +194,9 @@ export const Home: React.FC = () => {
 
         {/* 10. Why Choose Us */}
         <WhyChooseUs />
+
+        {/* 10b. Modern Luxury Bento Highlights (Bar, Cellar, Chauffeur & Metrics) */}
+        <LuxuryBentoHighlights />
 
         {/* 11. Testimonials */}
         <TestimonialsSection />
