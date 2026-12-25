@@ -29,7 +29,7 @@ export const ServiceExplorerSection: React.FC = () => {
   const categories = Object.keys(serviceCategoryMeta) as ServiceCategory[];
 
   return (
-    <section ref={ref} className="relative py-24 sm:py-32 bg-[#FAF7F0] overflow-hidden" aria-label="Hotel Service Explorer">
+    <section ref={ref} className="relative py-24 sm:py-32 overflow-hidden" style={{ background: '#FAFAF8' }} aria-label="Hotel Service Explorer">
       {/* Soft background accent */}
       <div className="absolute top-0 right-0 w-1/3 h-full pointer-events-none opacity-40"
         style={{ background: 'linear-gradient(to left, #E8DDCB, transparent)' }} />
