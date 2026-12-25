@@ -6,6 +6,7 @@ import {
   Car,
   CheckCircle2,
   Coffee,
+  CreditCard,
   MessageSquare,
   Sparkles,
   UtensilsCrossed,
@@ -132,6 +133,17 @@ export const ConciergeDock: React.FC = () => {
                   >
                     <UtensilsCrossed className="h-4 w-4 text-[#E87532]" />
                     <span>Dining &amp; Bar</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigate('/payments');
+                      setOpen(false);
+                    }}
+                    className="col-span-2 flex items-center justify-center gap-2 rounded-xl bg-[#062D26] px-3 py-2.5 text-xs font-bold text-[#D4AF76] hover:bg-[#0c4439] transition cursor-pointer"
+                  >
+                    <CreditCard className="h-4 w-4" />
+                    <span>Pay for Rooms, Food, Alcohol &amp; Services</span>
                   </button>
                 </div>
               </div>

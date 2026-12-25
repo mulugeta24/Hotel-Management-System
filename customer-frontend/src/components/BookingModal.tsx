@@ -1,8 +1,16 @@
 import React, { useState } from 'react';
-import { X, Calendar, CheckCircle2, ShieldCheck, Users, BedDouble, Leaf } from 'lucide-react';
+import { X, Calendar, CheckCircle2, ShieldCheck, Users, BedDouble, Leaf, Wine, UtensilsCrossed, Car, Sparkles } from 'lucide-react';
 import type { Room } from '../data/rooms';
 import { roomsData } from '../data/rooms';
 import { motion, AnimatePresence } from 'framer-motion';
+import { PAYMENT_METHODS, PaymentMethodSelector, type PaymentMethodId } from './PaymentMethodSelector';
+
+const STAY_ADDONS = [
+  { id: 'champagne-tej', label: 'Welcome Champagne & Royal Tej', category: 'Alcohol & Bar', priceUSD: 55, icon: Wine },
+  { id: 'royal-dinner', label: 'In-Suite Royal Beyaynetu Dinner', category: 'Food', priceUSD: 32, icon: UtensilsCrossed },
+  { id: 'airport-chauffeur', label: 'ADD Airport Executive Chauffeur', category: 'Service', priceUSD: 40, icon: Car },
+  { id: 'spa-ritual', label: 'Abyssinian Hammam & Massage', category: 'Service', priceUSD: 85, icon: Sparkles },
+];
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -25,6 +33,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, sel
   const [specialRequests, setSpecialRequests] = useState('');
   const [step, setStep] = useState<'details' | 'confirmed'>('details');
   const [bookingRef, setBookingRef] = useState('');
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethodId>('telebirr');
+  const [telebirrPhone, setTelebirrPhone] = useState('+251 911 248 910');
 
   React.useEffect(() => {
     if (selectedRoom) setActiveRoom(selectedRoom);
@@ -37,8 +48,22 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, sel
   const diffTime = Math.max(1, Math.ceil((d2.getTime() - d1.getTime()) / (1000 * 60 * 60 * 24)));
   const nights = isNaN(diffTime) || diffTime < 1 ? 1 : diffTime;
   const roomTotal = activeRoom.pricePerNight * nights * roomCount;
-  const taxesAndFees = Math.round(roomTotal * 0.12);
-  const grandTotal = roomTotal + taxesAndFees;
+  const addonsTotal = STAY_ADDONS.filter((a) => selectedAddons.includes(a.id)).reduce(
+    (sum, a) => sum + a.priceUSD,
+    0
+  );
+  const taxesAndFees = Math.round((roomTotal + addonsTotal) * 0.12);
+  const grandTotal = roomTotal + addonsTotal + taxesAndFees;
+  const grandTotalETB = grandTotal * 125;
+
+  const toggleAddon = (id: string) => {
+    setSelectedAddons((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const chosenPaymentLabel =
+    PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.name ?? 'Telebirr';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -179,36 +204,86 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, sel
                       className={inputClass}
                     />
                   </div>
+
+                  {/* Food, Alcohol & Service Add-ons */}
+                  <div className="space-y-2.5 pt-2 border-t border-[#E8DDCB]">
+                    <p className="section-label-dark">Enhance Your Stay (Food, Alcohol &amp; Services)</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {STAY_ADDONS.map((addon) => {
+                        const Icon = addon.icon;
+                        const active = selectedAddons.includes(addon.id);
+                        return (
+                          <button
+                            key={addon.id}
+                            type="button"
+                            onClick={() => toggleAddon(addon.id)}
+                            className={`flex items-center justify-between rounded-xl border p-2.5 text-left transition cursor-pointer ${
+                              active
+                                ? 'border-[#176B50] bg-[#eaf8f1]'
+                                : 'border-[#E8DDCB] bg-[#FAF7F0] hover:border-[#D4AF76]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <Icon className="h-4 w-4 shrink-0 text-[#B88646]" />
+                              <div className="min-w-0">
+                                <p className="truncate text-xs font-semibold text-[#062D26]">
+                                  {addon.label}
+                                </p>
+                                <p className="text-[10px] text-[#062D26]/55">{addon.category}</p>
+                              </div>
+                            </div>
+                            <span className="ml-2 shrink-0 text-xs font-bold text-[#176B50]">
+                              +${addon.priceUSD}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
 
-                {/* Right: Summary */}
-                <div className="lg:col-span-5 bg-[#FAF7F0] rounded-2xl border border-[#E8DDCB] p-6 flex flex-col justify-between">
+                {/* Right: Summary & Payment Method */}
+                <div className="lg:col-span-5 bg-[#FAF7F0] rounded-2xl border border-[#E8DDCB] p-6 flex flex-col justify-between space-y-5">
                   <div>
                     <img src={activeRoom.image} alt={activeRoom.name}
-                      className="w-full h-36 object-cover rounded-xl mb-4 border border-[#E8DDCB]"
+                      className="w-full h-32 object-cover rounded-xl mb-4 border border-[#E8DDCB]"
                     />
                     <h4 className="text-xl font-display font-bold text-[#062D26] mb-1">{activeRoom.name}</h4>
-                    <p className="text-xs text-[#B88646] mb-5 font-semibold">{activeRoom.capacity} · {activeRoom.bedType} · {activeRoom.size}</p>
+                    <p className="text-xs text-[#B88646] mb-4 font-semibold">{activeRoom.capacity} · {activeRoom.bedType} · {activeRoom.size}</p>
 
-                    <div className="space-y-3 text-xs text-[#062D26]/65 py-4 border-y border-[#E8DDCB]">
+                    <div className="space-y-2.5 text-xs text-[#062D26]/65 py-3.5 border-y border-[#E8DDCB]">
                       <div className="flex justify-between">
                         <span>${activeRoom.pricePerNight} × {nights} nts × {roomCount} rm</span>
                         <span className="font-bold text-[#062D26]">${roomTotal}</span>
                       </div>
+                      {addonsTotal > 0 && (
+                        <div className="flex justify-between text-[#B88646] font-semibold">
+                          <span>Food, Alcohol &amp; Services ({selectedAddons.length})</span>
+                          <span>+${addonsTotal}</span>
+                        </div>
+                      )}
                       <div className="flex justify-between">
                         <span>Taxes &amp; Fees (12%)</span>
                         <span className="font-bold text-[#062D26]">${taxesAndFees}</span>
                       </div>
-                      <div className="flex justify-between text-[#176B50] font-semibold">
-                        <span>Breakfast &amp; Wi-Fi</span>
-                        <span>Included</span>
-                      </div>
                     </div>
 
-                    <div className="flex items-baseline justify-between pt-4 mb-5">
-                      <span className="text-sm font-bold text-[#062D26] uppercase tracking-wider">Total</span>
+                    <div className="flex items-baseline justify-between pt-3 mb-4">
+                      <div>
+                        <span className="text-sm font-bold text-[#062D26] uppercase tracking-wider block">Total</span>
+                        <span className="text-[11px] font-semibold text-[#176B50]">
+                          ETB {grandTotalETB.toLocaleString()}
+                        </span>
+                      </div>
                       <span className="text-3xl font-display font-bold text-[#176B50]">${grandTotal}</span>
                     </div>
+
+                    <PaymentMethodSelector
+                      selectedMethod={paymentMethod}
+                      onSelectMethod={setPaymentMethod}
+                      telebirrPhone={telebirrPhone}
+                      onTelebirrPhoneChange={setTelebirrPhone}
+                    />
                   </div>
 
                   <div>
@@ -216,11 +291,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, sel
                       className="btn-primary w-full py-4 rounded-xl text-sm font-bold tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer shadow-lg"
                     >
                       <ShieldCheck className="w-4 h-4" />
-                      Confirm Reservation
+                      {paymentMethod === 'hotel'
+                        ? `Confirm Reservation ($${grandTotal})`
+                        : `Pay $${grandTotal} via ${chosenPaymentLabel.split(' ')[0]}`}
                     </button>
-                    <p className="text-[10px] text-center text-[#062D26]/40 mt-2.5 font-light">
-                      No charge now · Pay upon arrival
-                    </p>
                   </div>
                 </div>
               </div>
@@ -242,7 +316,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, sel
               </p>
               <div className="bg-[#FAF7F0] max-w-md mx-auto p-5 rounded-2xl border border-[#E8DDCB] text-xs text-[#062D26]/65 mb-8 space-y-2 text-left">
                 <p><span className="font-bold text-[#062D26]">Property:</span> Habesha Grand Hotel, Addis Ababa</p>
-                <p><span className="font-bold text-[#062D26]">Total at Check-In:</span> ${grandTotal} USD</p>
+                <p><span className="font-bold text-[#062D26]">Payment Method:</span> {chosenPaymentLabel}</p>
+                <p><span className="font-bold text-[#062D26]">Total Amount:</span> ${grandTotal} USD (ETB {grandTotalETB.toLocaleString()})</p>
                 <p><span className="font-bold text-[#062D26]">VIP Concierge:</span> +251 11 667 9000</p>
               </div>
               <button onClick={handleReset}

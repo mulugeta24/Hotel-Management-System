@@ -247,6 +247,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
     { name: 'Beer & Bar', href: '/dining#bar', indent: true, accent: '#D4AF76' },
     { name: 'Hotel Services', href: '/services' },
     { name: 'Events & Weddings', href: '/events' },
+    { name: 'Pay & Checkout', href: '/payments' },
     { name: 'Experiences', href: '/experiences' },
     { name: 'Offers', href: '/offers' },
     { name: 'About', href: '/about' },
@@ -331,6 +332,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 isActive('/experiences') ? activeLinkColor : linkColor
               }`}>
                 Experiences
+              </Link>
+
+              {/* Pay & Folio */}
+              <Link to="/payments" className={`relative px-3 py-2 text-sm font-semibold tracking-wide rounded-lg transition-colors duration-200 ${
+                isActive('/payments') ? activeLinkColor : linkColor
+              }`}>
+                Pay
               </Link>
 
               {/* About */}
