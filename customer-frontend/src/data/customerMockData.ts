@@ -59,7 +59,7 @@ export const mockReservations: CustomerReservation[] = [
     paymentStatus: 'Paid',
     status: 'Confirmed',
     specialRequests: 'Airport limousine pickup at ADD Terminal 2 & Ethiopian coffee tray.',
-    qrPayload: 'LUXORA:RES-9402:SUITE-502:MULUGETA',
+    qrPayload: 'HABESHA:RES-9402:SUITE-502:MULUGETA',
   },
   {
     id: 'RES-9348',
@@ -77,7 +77,7 @@ export const mockReservations: CustomerReservation[] = [
     paymentStatus: 'Paid',
     status: 'Checked-in',
     specialRequests: 'Quiet wing near executive lounge.',
-    qrPayload: 'LUXORA:RES-9348:ROOM-304:MULUGETA',
+    qrPayload: 'HABESHA:RES-9348:ROOM-304:MULUGETA',
   },
   {
     id: 'RES-9104',
@@ -94,7 +94,7 @@ export const mockReservations: CustomerReservation[] = [
     totalETB: 320000,
     paymentStatus: 'Paid',
     status: 'Completed',
-    qrPayload: 'LUXORA:RES-9104:VILLA-601:MULUGETA',
+    qrPayload: 'HABESHA:RES-9104:VILLA-601:MULUGETA',
   },
   {
     id: 'RES-8992',
@@ -110,7 +110,7 @@ export const mockReservations: CustomerReservation[] = [
     totalETB: 38000,
     paymentStatus: 'Paid',
     status: 'Cancelled',
-    qrPayload: 'LUXORA:RES-8992:CANCELLED',
+    qrPayload: 'HABESHA:RES-8992:CANCELLED',
   },
 ];
 

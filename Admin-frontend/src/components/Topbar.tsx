@@ -52,13 +52,13 @@ export const Topbar: React.FC<TopbarProps> = ({
   }, [searchQuery, reservations]);
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-[#e5eae5] bg-white/90 px-4 py-3 backdrop-blur-md sm:px-7">
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-[#E8DDCB] bg-[#FAF7F0]/90 px-4 py-3 backdrop-blur-md sm:px-7">
       {/* Left: Mobile Menu + Property Switcher */}
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="rounded-xl border border-[#e3e8e3] p-2 text-[#183329] hover:bg-[#f2f6f3] lg:hidden"
+          className="rounded-xl border border-[#E8DDCB] p-2 text-[#062D26] hover:bg-white lg:hidden"
           aria-label="Open navigation"
         >
           <Menu className="h-5 w-5" />
@@ -71,7 +71,7 @@ export const Topbar: React.FC<TopbarProps> = ({
               setPropertyMenuOpen((prev) => !prev);
               setNotifOpen(false);
             }}
-            className="flex items-center gap-3 rounded-xl py-1 pr-2.5 pl-1 transition hover:bg-[#f4f7f4]"
+            className="flex items-center gap-3 rounded-xl py-1 pr-2.5 pl-1 transition hover:bg-white/80"
           >
             <img
               src={selectedProperty.thumbnail}
@@ -138,7 +138,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search guests, reservations, rooms..."
-          className="w-full rounded-full border border-[#e3e8e3] bg-[#fafbfa] py-2 pr-9 pl-10 text-[13.5px] text-[#132a21] placeholder:text-[#7f9188] focus:border-[#0b6b4b] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0b6b4b]/15 transition"
+          className="w-full rounded-full border border-[#E8DDCB] bg-white py-2 pr-9 pl-10 text-[13.5px] text-[#101614] placeholder:text-[#7f9188] focus:border-[#176B50] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D4AF76]/25 transition"
         />
         {searchQuery && (
           <button
@@ -197,7 +197,7 @@ export const Topbar: React.FC<TopbarProps> = ({
               setNotifOpen((prev) => !prev);
               setPropertyMenuOpen(false);
             }}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#e5eae5] bg-white text-[#233d33] transition hover:bg-[#f4f7f4]"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#E8DDCB] bg-white text-[#062D26] transition hover:border-[#D4AF76]"
             aria-label="Notifications"
           >
             <Bell className="h-[18px] w-[18px]" />
@@ -243,7 +243,7 @@ export const Topbar: React.FC<TopbarProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('settings')}
-          className="flex items-center gap-2 rounded-full p-0.5 ring-2 ring-[#e5eae5] transition hover:ring-[#0b6b4b]"
+          className="flex items-center gap-2 rounded-full p-0.5 ring-2 ring-[#E8DDCB] transition hover:ring-[#D4AF76]"
           title="Administrator Settings"
         >
           <img

@@ -7,6 +7,8 @@ import {
   CreditCard,
   Globe,
   Home,
+  Leaf,
+  LogOut,
   Package,
   Settings,
   Sparkles,
@@ -24,6 +26,7 @@ interface SidebarProps {
   onSelectSection: (section: NavSectionId) => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  onLogout: () => void;
 }
 
 interface NavGroup {
@@ -74,32 +77,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSelectSection,
   mobileOpen,
   onCloseMobile,
+  onLogout,
 }) => {
   const sidebarContent = (
-    <aside className="flex h-full w-[248px] flex-col bg-[#053225] text-[#d6e4dc] select-none">
+    <aside className="flex h-full w-[248px] flex-col bg-[#062D26] text-[#E8DDCB] select-none border-r border-[#D4AF76]/15">
       {/* Brand Header */}
       <div className="flex items-center justify-between px-5 pt-6 pb-5">
         <div className="flex flex-col items-center w-full text-center">
-          {/* Gold Lotus Emblem */}
-          <svg
-            viewBox="0 0 48 32"
-            className="h-7 w-10 text-[#d8b467] mb-1.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M24 4C21 11 21 19 24 25C27 19 27 11 24 4Z" />
-            <path d="M24 25C17 22 12 15 11 8C16 10 20 15 24 25Z" />
-            <path d="M24 25C31 22 36 15 37 8C32 10 28 15 24 25Z" />
-            <path d="M24 25C15 25 8 21 5 15C10 15 17 18 24 25Z" />
-            <path d="M24 25C33 25 40 21 43 15C38 15 31 18 24 25Z" />
-          </svg>
-          <span className="font-brand text-[25px] font-semibold tracking-[0.16em] text-[#e5c782] leading-none">
-            LUXORA
+          {/* Brand Emblem — matches main website */}
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF76]/50 bg-[#062D26]/80 shadow-sm mb-2">
+            <Leaf className="h-5 w-5 text-[#D4AF76]" />
+          </div>
+          <span className="font-brand text-[18px] font-semibold tracking-[0.14em] text-[#e5c782] leading-none whitespace-nowrap">
+            HABESHA GRAND
           </span>
-          <span className="mt-1 text-[9.5px] font-medium tracking-[0.26em] text-[#b4c8bc] uppercase">
+          <span className="mt-1.5 text-[9px] font-medium tracking-[0.28em] text-[#b4c8bc] uppercase">
             HOTEL &amp; RESORT
           </span>
         </div>
@@ -135,14 +127,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     }}
                     className={`group flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13.5px] transition-all duration-150 ${
                       isActive
-                        ? 'bg-[#dcf3e6] text-[#053225] font-semibold shadow-sm'
-                        : 'text-[#d2e0d8] hover:bg-white/[0.08] hover:text-white font-medium'
+                        ? 'bg-[#FAF7F0] text-[#062D26] font-semibold shadow-sm ring-1 ring-[#D4AF76]/40'
+                        : 'text-[#E8DDCB]/85 hover:bg-white/[0.08] hover:text-white font-medium'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <Icon
                         className={`h-[17px] w-[17px] transition-colors ${
-                          isActive ? 'text-[#053225]' : 'text-[#9ab8a8] group-hover:text-white'
+                          isActive ? 'text-[#176B50]' : 'text-[#D4AF76]/75 group-hover:text-[#D4AF76]'
                         }`}
                       />
                       <span>{item.label}</span>
@@ -151,8 +143,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       <span
                         className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                           isActive
-                            ? 'bg-[#053225]/15 text-[#053225]'
-                            : 'bg-white/10 text-[#d8b467]'
+                            ? 'bg-[#176B50]/15 text-[#062D26]'
+                            : 'bg-white/10 text-[#D4AF76]'
                         }`}
                       >
                         {item.badge}
@@ -167,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </nav>
 
       {/* Bottom Administrator Profile */}
-      <div className="border-t border-white/10 px-4 py-3.5">
+      <div className="border-t border-white/10 px-4 py-3.5 space-y-2">
         <button
           type="button"
           onClick={() => {
@@ -180,15 +172,32 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <img
               src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=160&q=80"
               alt="Mulugeta Ababi"
-              className="h-10 w-10 rounded-full object-cover ring-2 ring-[#d8b467]/40"
+              className="h-10 w-10 rounded-full object-cover ring-2 ring-[#D4AF76]/50"
             />
-            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#053225]" />
+            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[#20C997] ring-2 ring-[#062D26]" />
           </div>
           <div className="min-w-0">
             <p className="truncate text-[13.5px] font-semibold text-white">Mulugeta Ababi</p>
-            <p className="truncate text-[11.5px] text-[#9ab8a8]">Administrator</p>
+            <p className="truncate text-[11.5px] text-[#D4AF76]">Administrator</p>
           </div>
         </button>
+
+        <div className="flex items-center gap-2 pt-0.5">
+          <a
+            href="/"
+            className="flex-1 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1.5 text-center text-[11px] font-semibold text-[#E8DDCB] hover:bg-white/10 transition"
+          >
+            Main Site
+          </a>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-[#D4AF76]/30 bg-white/[0.04] px-2.5 py-1.5 text-[11px] font-semibold text-[#D4AF76] hover:bg-[#D4AF76]/15 transition cursor-pointer"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Sign Out
+          </button>
+        </div>
       </div>
     </aside>
   );

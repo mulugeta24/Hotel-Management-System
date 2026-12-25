@@ -19,11 +19,21 @@ export const LoginPage: React.FC = () => {
     e.preventDefault();
     setLoading(true);
     setTimeout(() => {
+      // Route admin credentials directly to the unified /admin/ portal
+      if (
+        email.trim().toLowerCase() === 'admin@habeshagrandhotel.com' &&
+        password === 'Admin@1234'
+      ) {
+        sessionStorage.setItem('habesha_admin_auth', 'true');
+        sessionStorage.setItem('habesha_admin_email', email.trim());
+        window.location.href = '/admin/';
+        return;
+      }
       loginCustomer(email);
       setLoading(false);
       setSignedIn(true);
       navigate('/customer/dashboard');
-    }, 600);
+    }, 500);
   };
 
   const inputClass = "w-full bg-[#FAFAF8] border border-[#EDEBE7] rounded-xl px-4 py-3.5 text-sm text-[#062D26] placeholder-[#062D26]/30 focus:outline-none focus:border-[#D4AF76] focus:ring-2 focus:ring-[#D4AF76]/12 transition-colors";
@@ -109,12 +119,33 @@ export const LoginPage: React.FC = () => {
                   </button>
                 </form>
 
-                <div className="mt-5 pt-5 text-center text-xs text-[#062D26]/45"
-                  style={{ borderTop: '1px solid #EDEBE7' }}>
-                  Not a member?{' '}
-                  <Link to="/register" className="font-bold text-[#176B50] hover:text-[#062D26] transition-colors">
-                    Join Privilege Club
-                  </Link>
+                <div className="mt-5 pt-5 text-center space-y-2.5 text-xs text-[#062D26]/55"
+                  style={{ borderTop: '1px solid #E8DDCB' }}>
+                  <div>
+                    Not a member?{' '}
+                    <Link to="/register" className="font-bold text-[#176B50] hover:text-[#062D26] transition-colors">
+                      Join Privilege Club
+                    </Link>
+                  </div>
+                  <div className="flex items-center justify-center gap-3 pt-1 text-[11px]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        loginCustomer('guest@habeshagrandhotel.com');
+                        navigate('/customer/dashboard');
+                      }}
+                      className="font-semibold text-[#176B50] hover:underline cursor-pointer"
+                    >
+                      Preview Guest Portal
+                    </button>
+                    <span className="text-[#E8DDCB]">|</span>
+                    <a
+                      href="/admin/"
+                      className="font-semibold text-[#B88646] hover:text-[#062D26] transition-colors"
+                    >
+                      Admin Login →
+                    </a>
+                  </div>
                 </div>
               </div>
             )}

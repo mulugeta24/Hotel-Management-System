@@ -184,13 +184,13 @@ export const ShoppingCart: React.FC = () => {
                       type="text"
                       value={promo}
                       onChange={(e) => setPromo(e.target.value)}
-                      placeholder="Promo (LUXORA10)"
+                      placeholder="Promo (HABESHA10)"
                       className="w-full rounded-xl border border-[#E8DDCB] bg-white py-2 pr-3 pl-8 text-xs text-[#062D26]"
                     />
                   </div>
                   <button
                     type="button"
-                    onClick={() => setPromoApplied(promo.trim().toUpperCase() === 'LUXORA10')}
+                    onClick={() => setPromoApplied(promo.trim().toUpperCase() === 'HABESHA10')}
                     className="rounded-xl border border-[#062D26] px-3 text-xs font-bold hover:bg-[#062D26] hover:text-white cursor-pointer"
                   >
                     Apply

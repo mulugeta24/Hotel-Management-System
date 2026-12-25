@@ -92,7 +92,7 @@ export const CustomerNavbar: React.FC<CustomerNavbarProps> = ({ onOpenMobileMenu
 
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#B88646]">
-            <span>LUXORA</span>
+            <span>HABESHA GRAND</span>
             <span>/</span>
             <span className="truncate">{pageTitle}</span>
           </div>

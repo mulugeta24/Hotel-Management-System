@@ -17,8 +17,8 @@ import type {
 
 export const propertiesData: PropertyOption[] = [
   {
-    id: 'luxora-addis',
-    name: 'Luxora Addis Ababa',
+    id: 'habesha-addis',
+    name: 'Habesha Grand Addis Ababa',
     location: 'Bole Medhanialem, Addis Ababa',
     thumbnail: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=200&q=80',
     totalRooms: 100,
@@ -28,8 +28,8 @@ export const propertiesData: PropertyOption[] = [
     checkOuts: 18,
   },
   {
-    id: 'luxora-hawassa',
-    name: 'Luxora Lake Hawassa',
+    id: 'habesha-hawassa',
+    name: 'Habesha Lake Hawassa',
     location: 'Lakeside Boulevard, Hawassa',
     thumbnail: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=200&q=80',
     totalRooms: 64,
@@ -351,7 +351,7 @@ export const diningOrdersData: DiningOrder[] = [
 export const menuCatalogData: MenuCatalogItem[] = [
   {
     id: 'MNU-01',
-    name: 'Luxora Royal Beyaynetu & Teff Injera',
+    name: 'Habesha Royal Beyaynetu & Teff Injera',
     category: 'Ethiopian & Grill',
     outlet: 'Saffron Fine Dining',
     priceETB: 2800,

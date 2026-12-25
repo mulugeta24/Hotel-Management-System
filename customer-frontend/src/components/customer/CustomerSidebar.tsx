@@ -14,6 +14,7 @@ import {
   Heart,
   HelpCircle,
   LayoutDashboard,
+  Leaf,
   LogOut,
   Settings,
   ShoppingBag,
@@ -107,25 +108,13 @@ export const CustomerSidebar: React.FC<CustomerSidebarProps> = ({
         {/* Brand Header */}
         <div className="relative flex items-center justify-between px-4 pt-5 pb-4 border-b border-white/10">
           <div className={`flex items-center gap-3 ${isMini ? 'mx-auto' : ''}`}>
-            <svg
-              viewBox="0 0 48 32"
-              className="h-7 w-9 shrink-0 text-[#D4AF76]"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M24 4C21 11 21 19 24 25C27 19 27 11 24 4Z" />
-              <path d="M24 25C17 22 12 15 11 8C16 10 20 15 24 25Z" />
-              <path d="M24 25C31 22 36 15 37 8C32 10 28 15 24 25Z" />
-              <path d="M24 25C15 25 8 21 5 15C10 15 17 18 24 25Z" />
-              <path d="M24 25C33 25 40 21 43 15C38 15 31 18 24 25Z" />
-            </svg>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D4AF76]/50 bg-[#062D26]/80">
+              <Leaf className="h-4.5 w-4.5 text-[#D4AF76]" style={{ width: 18, height: 18 }} />
+            </div>
             {!isMini && (
               <div className="leading-none">
-                <span className="font-display text-xl font-bold tracking-[0.16em] text-[#D4AF76] block">
-                  LUXORA
+                <span className="font-display text-[15px] font-bold tracking-[0.12em] text-[#D4AF76] block whitespace-nowrap">
+                  HABESHA GRAND
                 </span>
                 <span className="text-[9px] tracking-[0.25em] text-[#E8DDCB]/70 uppercase">
                   Guest Portal

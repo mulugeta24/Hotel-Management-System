@@ -36,7 +36,7 @@ export async function apiRequest<T>(
   fallback?: T
 ): Promise<{ data: T; fromBackend: boolean }> {
   try {
-    const token = sessionStorage.getItem('luxora_customer_token');
+    const token = sessionStorage.getItem('habesha_customer_token');
     const res = await fetch(`${API_BASE}${path}`, {
       ...options,
       headers: {

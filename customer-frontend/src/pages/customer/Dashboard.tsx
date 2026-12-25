@@ -167,7 +167,7 @@ export const CustomerDashboard: React.FC = () => {
       >
         <img
           src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80"
-          alt="Luxora Resort"
+          alt="Habesha Grand Resort"
           className="absolute inset-0 h-full w-full object-cover opacity-35 transition-transform duration-1000 hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#062D26] via-[#062D26]/80 to-transparent" />
@@ -183,7 +183,7 @@ export const CustomerDashboard: React.FC = () => {
           <p className="text-sm sm:text-base text-white/80 font-light">
             {language === 'am'
               ? 'ቀጣዩ የማይረሳ የቅንጦት ቆይታዎ ይጠብቅዎታል።'
-              : 'Your next unforgettable experience awaits at Luxora Addis Ababa.'}
+              : 'Your next unforgettable experience awaits at Habesha Grand Addis Ababa.'}
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <button

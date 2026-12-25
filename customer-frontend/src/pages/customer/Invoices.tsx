@@ -20,7 +20,7 @@ export const CustomerInvoices: React.FC = () => {
               </div>
               <div>
                 <p className="text-[11px] font-bold tracking-widest text-[#B88646] uppercase">
-                  LUXORA HOTEL &amp; RESORT · OFFICIAL INVOICE
+                  HABESHA GRAND HOTEL &amp; RESORT · OFFICIAL INVOICE
                 </p>
                 <h3 className="font-display text-2xl font-bold">{inv.id}</h3>
               </div>

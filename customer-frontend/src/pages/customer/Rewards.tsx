@@ -30,7 +30,7 @@ export const CustomerRewards: React.FC = () => {
           <div className="flex items-start justify-between">
             <div>
               <p className="text-[10px] font-bold tracking-[0.25em] text-[#D4AF76] uppercase">
-                LUXORA PRIVILEGE CLUB
+                HABESHA GRAND PRIVILEGE CLUB
               </p>
               <h2 className="font-display text-3xl font-bold text-[#F5DEB3] mt-1">
                 {profile.membershipTier} Member

@@ -111,10 +111,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   );
 
   const roomStatusData = [
-    { name: 'Occupied', value: occupiedCount, color: '#096d49' },
-    { name: 'Available', value: availableCount, color: '#8de2b8' },
-    { name: 'Cleaning', value: cleaningCount, color: '#f7c597' },
-    { name: 'Repairs', value: repairsCount, color: '#b7a9ee' },
+    { name: 'Occupied', value: occupiedCount, color: '#062D26' },
+    { name: 'Available', value: availableCount, color: '#176B50' },
+    { name: 'Cleaning', value: cleaningCount, color: '#D4AF76' },
+    { name: 'Repairs', value: repairsCount, color: '#B85C38' },
   ];
 
   const todaysArrivals = reservations.slice(0, 4);
@@ -131,7 +131,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {/* Header Row */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-[#12261e]">Hotel overview</h1>
+          <p className="text-[10.5px] font-bold tracking-[0.22em] text-[#B88646] uppercase">
+            Habesha Grand · Executive Suite
+          </p>
+          <h1 className="font-brand text-[32px] font-bold tracking-tight text-[#062D26] leading-tight">
+            Hotel overview
+          </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -141,7 +146,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               value={selectedDateLabel}
               onChange={(e) => setSelectedDateLabel(e.target.value)}
               aria-label="Select overview date"
-              className="appearance-none rounded-xl border border-[#dfe6df] bg-white py-2 pr-9 pl-10 text-[13.5px] font-medium text-[#173026] shadow-2xs focus:border-[#0b6b4b] focus:outline-none cursor-pointer"
+              className="appearance-none rounded-xl border border-[#E8DDCB] bg-white py-2 pr-9 pl-10 text-[13.5px] font-medium text-[#062D26] shadow-2xs focus:border-[#176B50] focus:outline-none cursor-pointer"
             >
               <option value="25 Dec 2026">25 Dec 2026</option>
               <option value="26 Dec 2026">26 Dec 2026</option>
@@ -153,9 +158,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           <button
             type="button"
             onClick={onOpenNewBooking}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0b6b4b] px-4 py-2 text-[13.5px] font-semibold text-white shadow-sm transition hover:bg-[#08543a] active:scale-[0.99] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#062D26] to-[#176B50] px-4 py-2 text-[13.5px] font-semibold text-white shadow-sm transition hover:brightness-110 active:scale-[0.99] cursor-pointer"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 text-[#D4AF76]" />
             <span>New booking</span>
           </button>
         </div>
@@ -163,74 +168,74 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {/* 1. Total Revenue (Featured Emerald Gradient Card) */}
-        <div className="rounded-2xl bg-gradient-to-br from-[#0a6a4a] via-[#075038] to-[#043626] p-5 text-white shadow-sm">
-          <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#d4ece0]">
-            <Coins className="h-4 w-4 text-[#a4e7c6]" />
+        {/* 1. Total Revenue (Featured Midnight Emerald & Gold Card) */}
+        <div className="rounded-2xl bg-gradient-to-br from-[#176B50] via-[#0a4638] to-[#062D26] p-5 text-white shadow-md border border-[#D4AF76]/25">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#E8DDCB]">
+            <Coins className="h-4 w-4 text-[#D4AF76]" />
             <span>Total revenue</span>
           </div>
-          <p className="mt-2 text-[28px] font-bold tracking-tight leading-tight">
+          <p className="mt-2 font-brand text-[32px] font-bold tracking-tight leading-tight text-white">
             ETB {property.revenueETB.toLocaleString()}
           </p>
           <div className="mt-3">
             <Sparkline
               points={[16, 22, 19, 27, 25, 31, 38]}
-              stroke="#79dba9"
-              dotColor="#d4f9e6"
+              stroke="#D4AF76"
+              dotColor="#F5DEB3"
             />
           </div>
         </div>
 
         {/* 2. Occupancy */}
-        <div className="rounded-2xl border border-[#d6eee2] bg-[#eaf8f1] p-5">
-          <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#2b4d3e]">
-            <BedDouble className="h-4 w-4 text-[#0b6b4b]" />
+        <div className="rounded-2xl border border-[#E8DDCB] bg-white p-5 shadow-2xs">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#062D26]/75">
+            <BedDouble className="h-4 w-4 text-[#176B50]" />
             <span>Occupancy</span>
           </div>
-          <p className="mt-2 text-[28px] font-bold tracking-tight text-[#10261d] leading-tight">
+          <p className="mt-2 font-brand text-[32px] font-bold tracking-tight text-[#062D26] leading-tight">
             {property.occupancyPct}%
           </p>
           <div className="mt-3">
             <Sparkline
               points={[58, 63, 61, 69, 68, 75, property.occupancyPct]}
-              stroke="#12a367"
-              dotColor="#0b6b4b"
+              stroke="#176B50"
+              dotColor="#062D26"
             />
           </div>
         </div>
 
         {/* 3. Check-ins */}
-        <div className="rounded-2xl border border-[#e3dbf9] bg-[#f2edfc] p-5">
-          <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#3c345a]">
-            <LogIn className="h-4 w-4 text-[#7c3aed]" />
+        <div className="rounded-2xl border border-[#D4AF76]/45 bg-gradient-to-br from-[#FFFFFF] to-[#FAF7F0] p-5 shadow-2xs">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#062D26]/75">
+            <LogIn className="h-4 w-4 text-[#B88646]" />
             <span>Check-ins</span>
           </div>
-          <p className="mt-2 text-[28px] font-bold tracking-tight text-[#17122b] leading-tight">
+          <p className="mt-2 font-brand text-[32px] font-bold tracking-tight text-[#062D26] leading-tight">
             {property.checkIns}
           </p>
           <div className="mt-3">
             <Sparkline
               points={[12, 15, 14, 19, 18, 22, property.checkIns]}
-              stroke="#8b5cf6"
-              dotColor="#6d28d9"
+              stroke="#D4AF76"
+              dotColor="#B88646"
             />
           </div>
         </div>
 
         {/* 4. Check-outs */}
-        <div className="rounded-2xl border border-[#f8e1d2] bg-[#fdf1ea] p-5">
-          <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#5c3e2e]">
-            <LogOut className="h-4 w-4 text-[#ea580c]" />
+        <div className="rounded-2xl border border-[#E8DDCB] bg-white p-5 shadow-2xs">
+          <div className="flex items-center gap-2 text-[13px] font-medium text-[#062D26]/75">
+            <LogOut className="h-4 w-4 text-[#B85C38]" />
             <span>Check-outs</span>
           </div>
-          <p className="mt-2 text-[28px] font-bold tracking-tight text-[#2b180e] leading-tight">
+          <p className="mt-2 font-brand text-[32px] font-bold tracking-tight text-[#062D26] leading-tight">
             {property.checkOuts}
           </p>
           <div className="mt-3">
             <Sparkline
               points={[9, 12, 11, 14, 16, 15, property.checkOuts]}
-              stroke="#f97316"
-              dotColor="#c2410c"
+              stroke="#B85C38"
+              dotColor="#8F4326"
             />
           </div>
         </div>
@@ -239,15 +244,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       {/* Main Analytics Row */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         {/* Revenue Trends Area Chart */}
-        <div className="rounded-2xl border border-[#e4eae4] bg-white p-5 shadow-2xs xl:col-span-8">
+        <div className="rounded-2xl border border-[#E8DDCB] bg-white p-5 shadow-2xs xl:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h2 className="text-[18px] font-bold text-[#132a21]">Revenue trends</h2>
+            <h2 className="font-brand text-[22px] font-bold text-[#062D26]">Revenue trends</h2>
             <div className="relative">
               <select
                 value={chartRange}
                 onChange={(e) => setChartRange(e.target.value as '7d' | '30d' | '90d')}
                 aria-label="Chart timeframe"
-                className="appearance-none rounded-xl border border-[#dfe6df] bg-white py-1.5 pr-8 pl-3.5 text-[13px] font-medium text-[#1b352b] focus:border-[#0b6b4b] focus:outline-none cursor-pointer"
+                className="appearance-none rounded-xl border border-[#E8DDCB] bg-[#FAF7F0]/60 py-1.5 pr-8 pl-3.5 text-[13px] font-medium text-[#062D26] focus:border-[#176B50] focus:outline-none cursor-pointer"
               >
                 <option value="7d">Last 7 days</option>
                 <option value="30d">Last 30 days</option>
@@ -261,12 +266,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 10, right: 12, left: 6, bottom: 0 }}>
                 <defs>
-                  <linearGradient id="luxoraRevenueFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0e8c5d" stopOpacity={0.22} />
-                    <stop offset="95%" stopColor="#0e8c5d" stopOpacity={0.01} />
+                  <linearGradient id="habeshaRevenueFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#176B50" stopOpacity={0.22} />
+                    <stop offset="95%" stopColor="#D4AF76" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#edf1ed" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E8DDCB" />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
@@ -309,7 +314,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 <Area
                   type="monotone"
                   dataKey="previous"
-                  stroke="#72c79d"
+                  stroke="#D4AF76"
                   strokeWidth={2}
                   strokeDasharray="4 4"
                   fill="none"
@@ -317,10 +322,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 <Area
                   type="monotone"
                   dataKey="current"
-                  stroke="#0b6b4b"
+                  stroke="#176B50"
                   strokeWidth={2.75}
-                  fill="url(#luxoraRevenueFill)"
-                  activeDot={{ r: 5, fill: '#0b6b4b', stroke: '#fff', strokeWidth: 2 }}
+                  fill="url(#habeshaRevenueFill)"
+                  activeDot={{ r: 5, fill: '#176B50', stroke: '#D4AF76', strokeWidth: 2 }}
                 />
               </AreaChart>
             </ResponsiveContainer>

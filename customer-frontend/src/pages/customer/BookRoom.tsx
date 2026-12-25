@@ -61,7 +61,7 @@ export const BookRoom: React.FC = () => {
       totalETB,
       paymentStatus: paymentMethod === 'Pay at Hotel' ? 'Pending' : 'Paid',
       status: 'Confirmed',
-      qrPayload: `LUXORA:${bookingRoom.id}:${profile.fullName}`,
+      qrPayload: `HABESHA:${bookingRoom.id}:${profile.fullName}`,
     });
     setBookingRoom(null);
     navigate('/customer/reservations');

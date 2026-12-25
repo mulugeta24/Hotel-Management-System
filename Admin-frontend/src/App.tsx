@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { AdminLogin } from './components/AdminLogin';
 import { NewBookingModal } from './components/NewBookingModal';
 import { Sidebar } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
@@ -46,6 +47,9 @@ import type {
 } from './types/admin';
 
 export default function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(
+    () => sessionStorage.getItem('habesha_admin_auth') === 'true'
+  );
   const [activeSection, setActiveSection] = useState<NavSectionId>('dashboard');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedProperty, setSelectedProperty] = useState<PropertyOption>(propertiesData[0]);
@@ -187,13 +191,24 @@ export default function App() {
     );
   };
 
+  const handleLogout = () => {
+    sessionStorage.removeItem('habesha_admin_auth');
+    sessionStorage.removeItem('habesha_admin_email');
+    setIsAuthenticated(false);
+  };
+
+  if (!isAuthenticated) {
+    return <AdminLogin onLoginSuccess={() => setIsAuthenticated(true)} />;
+  }
+
   return (
-    <div className="flex min-h-screen bg-[#f6f7f4] text-[#11241c]">
+    <div className="flex min-h-screen bg-[#FAF7F0] text-[#101614]">
       <Sidebar
         activeSection={activeSection}
         onSelectSection={setActiveSection}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
+        onLogout={handleLogout}
       />
 
       <div className="flex flex-1 flex-col min-w-0">
@@ -281,8 +296,8 @@ export default function App() {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl bg-[#053225] px-4 py-3 text-[13px] font-semibold text-white shadow-xl">
-          <CheckCircle2 className="h-4 w-4 text-[#6ee7b7]" />
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl bg-[#062D26] border border-[#D4AF76]/30 px-4 py-3 text-[13px] font-semibold text-white shadow-xl">
+          <CheckCircle2 className="h-4 w-4 text-[#D4AF76]" />
           <span>{toastMessage}</span>
         </div>
       )}

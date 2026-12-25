@@ -62,7 +62,7 @@ export const NewBookingModal: React.FC<NewBookingModalProps> = ({
     const newRes: ReservationItem = {
       id: `RES-${Math.floor(9410 + Math.random() * 580)}`,
       guestName: guestName.trim(),
-      guestEmail: guestEmail.trim() || 'guest@luxora-addis.com',
+      guestEmail: guestEmail.trim() || 'guest@habeshagrandhotel.com',
       guestPhone: guestPhone.trim() || '+251 911 000 000',
       guestAvatar:
         'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
@@ -99,7 +99,7 @@ export const NewBookingModal: React.FC<NewBookingModalProps> = ({
             </div>
             <div>
               <h2 className="text-[18px] font-bold">New Reservation</h2>
-              <p className="text-[12px] text-[#b4c8bc]">Luxora Addis Ababa · Instant Room Assignment</p>
+              <p className="text-[12px] text-[#b4c8bc]">Habesha Grand Addis Ababa · Instant Room Assignment</p>
             </div>
           </div>
           <button

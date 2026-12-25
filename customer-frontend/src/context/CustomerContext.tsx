@@ -93,7 +93,9 @@ const CustomerContext = createContext<CustomerContextValue | null>(null);
 
 export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return sessionStorage.getItem('luxora_customer_auth') === 'true';
+    // Allow viewing the customer portal by default before database development.
+    // Users can still sign out explicitly, which stores 'false'.
+    return sessionStorage.getItem('habesha_customer_auth') !== 'false';
   });
   const [profile, setProfile] = useState<CustomerProfile>(mockCustomerProfile);
   const [language, setLanguage] = useState<CustomerLanguage>('en');
@@ -136,9 +138,9 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const loginCustomer = (email: string, name?: string) => {
-    sessionStorage.setItem('luxora_customer_auth', 'true');
-    sessionStorage.setItem('luxora_customer_role', 'customer');
-    sessionStorage.setItem('luxora_customer_token', `cust-jwt-${Date.now()}`);
+    sessionStorage.setItem('habesha_customer_auth', 'true');
+    sessionStorage.setItem('habesha_customer_role', 'customer');
+    sessionStorage.setItem('habesha_customer_token', `cust-jwt-${Date.now()}`);
     setProfile((prev) => ({
       ...prev,
       email: email || prev.email,
@@ -148,9 +150,9 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const logoutCustomer = () => {
-    sessionStorage.removeItem('luxora_customer_auth');
-    sessionStorage.removeItem('luxora_customer_role');
-    sessionStorage.removeItem('luxora_customer_token');
+    sessionStorage.setItem('habesha_customer_auth', 'false');
+    sessionStorage.removeItem('habesha_customer_role');
+    sessionStorage.removeItem('habesha_customer_token');
     setIsAuthenticated(false);
   };
 
@@ -269,7 +271,7 @@ export const CustomerProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setOrders((prev) => [newOrder, ...prev]);
     setCart([]);
     setCartOpen(false);
-    showToast(`Order ${newOrder.id} sent to Luxora Kitchen`);
+    showToast(`Order ${newOrder.id} sent to Habesha Grand Kitchen`);
     return newOrder;
   };
 
