@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { Lock, Mail, ArrowRight, CheckCircle2, Leaf, Eye, EyeOff } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useCustomer } from '../context/CustomerContext';
 
 export const LoginPage: React.FC = () => {
+  const { loginCustomer } = useCustomer();
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPwd, setShowPwd] = useState(false);
@@ -15,7 +18,12 @@ export const LoginPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => { setLoading(false); setSignedIn(true); }, 900);
+    setTimeout(() => {
+      loginCustomer(email);
+      setLoading(false);
+      setSignedIn(true);
+      navigate('/customer/dashboard');
+    }, 600);
   };
 
   const inputClass = "w-full bg-[#FAFAF8] border border-[#EDEBE7] rounded-xl px-4 py-3.5 text-sm text-[#062D26] placeholder-[#062D26]/30 focus:outline-none focus:border-[#D4AF76] focus:ring-2 focus:ring-[#D4AF76]/12 transition-colors";
@@ -50,8 +58,8 @@ export const LoginPage: React.FC = () => {
                 </div>
                 <h3 className="font-display font-bold text-[#062D26] text-xl mb-2">Signed In</h3>
                 <p className="text-sm text-[#062D26]/50 mb-6 font-light">Welcome back, {email || 'Member'}. Your privileges are ready.</p>
-                <Link to="/" className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider">
-                  Return Home
+                <Link to="/customer/dashboard" className="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider">
+                  Go to Dashboard
                 </Link>
               </div>
             ) : (

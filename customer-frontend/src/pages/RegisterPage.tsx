@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { Lock, Mail, User, Phone, ArrowRight, CheckCircle2, Leaf, Eye, EyeOff } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useCustomer } from '../context/CustomerContext';
 
 export const RegisterPage: React.FC = () => {
+  const { loginCustomer } = useCustomer();
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '' });
   const [showPwd, setShowPwd] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -14,7 +17,12 @@ export const RegisterPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => { setLoading(false); setRegistered(true); }, 900);
+    setTimeout(() => {
+      loginCustomer(form.email, form.name);
+      setLoading(false);
+      setRegistered(true);
+      navigate('/customer/dashboard');
+    }, 600);
   };
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
